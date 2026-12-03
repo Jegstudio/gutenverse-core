@@ -21,16 +21,17 @@ const JNEWS_BADGES = [
 
 const JNEWS_FEATURES = {
     main: [
-        { label: __('1 Sites Licenses', 'jnews-blocks'), include: ['personal'] },
+        { label: __('1 Sites Licenses', 'jnews-blocks'), include: ['personal', 'basic'] },
         { label: __('10 Sites Licenses', 'jnews-blocks'), include: ['professional'] },
         { label: __('100 Sites Licenses', 'jnews-blocks'), include: ['agency'] },
         { label: __('99+ Demos', 'jnews-blocks'), include: ['all'] },
-        { label: __('20+ JNews Block Demos', 'jnews-blocks'), include: ['all'] },
+        { label: __('30+ JNews Block Demos', 'jnews-blocks'), include: ['all'] },
         { label: __('1 year priority support', 'jnews-blocks'), include: ['all'] },
         { label: __('Priority updates & new features', 'jnews-blocks'), include: ['all'] },
         { label: __('JNews Block', 'jnews-blocks'), include: ['all'] },
         { label: __('WordPress Block Editor', 'jnews-blocks'), include: ['all'] },
         { label: __('Full Site Editing', 'jnews-blocks'), include: ['all'] },
+        { label: __('Better Core Web Vitals', 'jnews-blocks'), include: ['all'] },
         { label: __('Speed optimizer', 'jnews-blocks'), include: ['all'] },
         { label: __('SEO optimizer', 'jnews-blocks'), include: ['all'] },
         { label: __('2x faster performance', 'jnews-blocks'), include: ['all'] },
@@ -58,11 +59,11 @@ const formatPrice = (value, currency = 'USD') => {
         style: 'currency',
         currency,
         minimumFractionDigits: value % 1 === 0 ? 0 : 1,
-        maximumFractionDigits: 1,
+        maximumFractionDigits: 2,
     }).format(value);
 };
 
-const getPlanFeatureGroups = (slug) => Object.entries(JNEWS_FEATURES)
+const getPlanFeatureGroups = (slug, isLifetime) => Object.entries(JNEWS_FEATURES)
     .map(([groupKey, features]) => ({
         key: groupKey,
         title: JNEWS_FEATURE_GROUP_TITLES[groupKey],
@@ -70,42 +71,58 @@ const getPlanFeatureGroups = (slug) => Object.entries(JNEWS_FEATURES)
             .filter(({ include = [] }) => include.includes('all') || include.includes(slug))
             .map((feature) => ({
                 ...feature,
+                label: isLifetime && feature.label === __('1 year priority support', 'jnews-blocks')
+                    ? __('Lifetime updates & support', 'jnews-blocks') : feature.label,
                 isLimited: feature?.limited?.includes(slug),
                 isExcept: feature?.except?.includes(slug),
             })),
     }))
     .filter(({ features }) => features.length);
 
-const normalizePlan = (plan, { eventExpired = false } = {}) => {
-    const slug = plan?.slug || '';
+const getPlanValidity = (plan) => plan?.validity === 'lifetime' || [true, 1, '1'].includes(plan?.is_lifetime) ? 'lifetime' : 'yearly';
+const getPlanTier = (plan) => plan?.slug === 'basic' ? 'personal' : plan?.slug || plan?.label;
+const getPlanPromotion = (pricingPlan, plan) => pricingPlan?.events?.[getPlanValidity(plan)] || pricingPlan;
+const isPlanPromotionExpired = (pricingPlan, plan) => isPricingPromotionExpired(getPlanPromotion(pricingPlan, plan));
+
+const selectPlans = (pricingPlan, validity) => {
+    const tiers = new Map();
+    (pricingPlan.active_promotion || []).forEach((plan) => {
+        const tier = getPlanTier(plan);
+        const current = tiers.get(tier);
+        if (getPlanValidity(plan) === validity || (!current && getPlanValidity(plan) === 'yearly')) {
+            tiers.set(tier, plan);
+        }
+    });
+    return [...tiers.values()];
+};
+
+const normalizePlan = (plan, { eventExpired = false, validity = 'yearly' } = {}) => {
+    const slug = getPlanTier(plan);
     const currency = plan?.currency || 'USD';
     const actualPrice = plan?.actual_price;
     const discountAmount = Number(plan?.discount_amount || 0);
     const discountedPrice = plan?.discounted_price;
-    const hasDiscount = discountAmount > 0 && actualPrice;
-    const showDiscount = hasDiscount && !eventExpired;
-    const billedAnnualPrice = showDiscount ? discountedPrice : actualPrice || discountedPrice;
-    const displayedMonthlyPrice = billedAnnualPrice / 12;
-    const regularMonthlyPrice = actualPrice / 12;
+    const showDiscount = discountAmount > 0 && actualPrice > discountedPrice && !eventExpired;
+    const isLifetime = getPlanValidity(plan) === 'lifetime';
+    const price = showDiscount ? discountedPrice : actualPrice ?? discountedPrice;
 
     return {
         ...plan,
-        name: plan?.label || plan?.name || '',
-        featured: Boolean(plan?.is_featured) || slug === 'professional',
-        price: formatPrice(displayedMonthlyPrice, currency) || __('Contact Us', 'jnews-blocks'),
-        oldPrice: showDiscount ? formatPrice(regularMonthlyPrice, currency) : null,
-        billed: '',
-        renewal: showDiscount
-            ? sprintf(
-                __('Renew at regular rate %s/year', 'jnews-blocks'),
-                formatPrice(actualPrice, currency)
-            )
-            : sprintf(
-                __('Renew at regular rate %s/year', 'jnews-blocks'),
-                formatPrice(actualPrice, currency)
-            ),
+        isLifetime,
+        name: sprintf(__('JNews Pro - %s', 'jnews-blocks'), plan?.label || plan?.name || ''),
+        featured: Boolean(plan?.is_featured) || slug === 'personal',
+        price: formatPrice(price, currency) || __('Contact Us', 'jnews-blocks'),
+        oldPrice: showDiscount ? formatPrice(actualPrice, currency) : null,
+        period: isLifetime ? __('/one-time', 'jnews-blocks') : __('/year', 'jnews-blocks'),
+        renewal: isLifetime
+            ? __('One-time payment · lifetime updates & support', 'jnews-blocks')
+            : validity === 'lifetime'
+                ? __('Annual only. No lifetime option on this plan.', 'jnews-blocks')
+                : sprintf(__('Renew at regular rate %s/year', 'jnews-blocks'), formatPrice(actualPrice, currency)),
         description: JNEWS_PLAN_DESCRIPTIONS[slug] || __('Upgrade to unlock more JNews Blocks features.', 'jnews-blocks'),
-        sale: showDiscount ? sprintf(__('%s%% off', 'jnews-blocks'), discountAmount) : null,
+        sale: showDiscount ? (plan?.discount_type === 'percentage'
+            ? sprintf(__('%s%% off', 'jnews-blocks'), discountAmount)
+            : sprintf(__('%s off', 'jnews-blocks'), formatPrice(discountAmount, currency))) : null,
     };
 };
 
@@ -197,8 +214,10 @@ const JNewsPopupPricingPlan = ({ onClose, pricingUrl = '' }) => {
     const runtime = window['GutenverseConfig'] ? window['GutenverseConfig'] : window['GutenverseDashboard'];
     const [pricingPlan, setPricingPlan] = useState(() => getJNewsPricingPlanFallback());
     const [checkoutRequest, setCheckoutRequest] = useState({ planKey: null, loading: false, error: '' });
-    const plans = (pricingPlan.active_promotion || []).map((plan) => normalizePlan(plan, {
-        eventExpired: isPricingPromotionExpired(pricingPlan),
+    const [validity, setValidity] = useState('yearly');
+    const plans = selectPlans(pricingPlan, validity).map((plan) => normalizePlan(plan, {
+        eventExpired: isPlanPromotionExpired(pricingPlan, plan),
+        validity,
     }));
     const fsCheckoutRef = useRef(null);
     const closePromiseRef = useRef(null);
@@ -222,7 +241,7 @@ const JNewsPopupPricingPlan = ({ onClose, pricingUrl = '' }) => {
             action,
             source: searchParams?.get('utm_source') || 'jnews-blocks',
             medium: searchParams?.get('utm_medium') || 'pricing-popup',
-            campaign: searchParams?.get('utm_campaign') || pricingPlan?.event_name || 'freemius-checkout',
+            campaign: searchParams?.get('utm_campaign') || getPlanPromotion(pricingPlan, plan)?.event_name || 'freemius-checkout',
             client_site: searchParams?.get('utm_client_site') || runtime?.clientUrl || runtime?.url || window?.location?.origin || '',
             client_theme: searchParams?.get('utm_client_theme') || runtime?.activeTheme || '',
             current_url: window?.location?.href || '',
@@ -232,14 +251,14 @@ const JNewsPopupPricingPlan = ({ onClose, pricingUrl = '' }) => {
             pricing_id: plan?.pricing_id || checkoutData?.pricing_id || null,
             plan_slug: plan?.slug || null,
             plan_name: plan?.name || null,
-            coupon_code: isPricingPromotionExpired(pricingPlan) ? '' : plan?.coupon_code,
-            discount_amount: isPricingPromotionExpired(pricingPlan) ? '' : plan?.discount_amount,
+            coupon_code: isPlanPromotionExpired(pricingPlan, plan) ? '' : plan?.coupon_code,
+            discount_amount: isPlanPromotionExpired(pricingPlan, plan) ? '' : plan?.discount_amount,
             external_id: checkoutData?.purchase?.license_id,
             checkout_data: checkoutData,
         };
     };
 
-    const getPlanKey = (plan) => plan?.slug || plan?.plan_id || plan?.pricing_id || plan?.name;
+    const getPlanKey = (plan) => `${getPlanValidity(plan)}-${plan?.pricing_id || plan?.plan_id || plan?.slug}`;
 
     const sendTrackingData = async (payload) => {
         if (!payload?.pricing_url) {
@@ -312,6 +331,9 @@ const JNewsPopupPricingPlan = ({ onClose, pricingUrl = '' }) => {
             product_id: plan?.product_id || pricingPlan?.product_id || '',
             variant_id: lemonVariantId,
             lemon_variant_id: lemonVariantId,
+            plan_id: plan?.plan_id || '',
+            pricing_id: plan?.pricing_id || plan?.price_id || '',
+            validity: getPlanValidity(plan),
             plan_slug: plan?.slug || '',
             tier: plan?.tier || plan?.slug || '',
             plan_name: plan?.name || '',
@@ -417,9 +439,9 @@ const JNewsPopupPricingPlan = ({ onClose, pricingUrl = '' }) => {
             title: __('JNews Blocks Checkout', 'jnews-blocks'),
             plan_id: plan.plan_id,
             pricing_id: plan.pricing_id,
-            billing_cycle: 'annual',
+            billing_cycle: plan.isLifetime ? 'lifetime' : 'annual',
             currency: 'auto',
-            coupon: isPricingPromotionExpired(pricingPlan) ? '' : plan?.coupon_code,
+            coupon: isPlanPromotionExpired(pricingPlan, plan) ? '' : plan?.coupon_code,
             success: (data) => handleClose({ action: 'checkout_success', plan, checkoutData: data }),
         };
 
@@ -462,9 +484,15 @@ const JNewsPopupPricingPlan = ({ onClose, pricingUrl = '' }) => {
                 </>
                 }
             </div>
+            {hasPlans && <div className="jnews-blocks-pricing-popup__validity" role="group" aria-label={__('Plan validity', 'jnews-blocks')}>
+                {[['yearly', __('Annual', 'jnews-blocks')], ['lifetime', __('Lifetime', 'jnews-blocks')]].map(([value, label]) => (
+                    <button key={value} type="button" aria-pressed={validity === value}
+                        onClick={() => setValidity(value)}>{label}</button>
+                ))}
+            </div>}
             <div className="jnews-blocks-pricing-popup__cards">
                 {hasPlans && plans.map((plan) => {
-                    const planFeatureGroups = getPlanFeatureGroups(plan.slug);
+                    const planFeatureGroups = getPlanFeatureGroups(getPlanTier(plan), plan.isLifetime);
                     const planKey = getPlanKey(plan);
                     const isRequestingCheckout = checkoutRequest.loading && checkoutRequest.planKey === planKey;
                     const isCheckoutDisabled = isPreparingLemonCheckout;
@@ -472,7 +500,7 @@ const JNewsPopupPricingPlan = ({ onClose, pricingUrl = '' }) => {
 
                     return (
                         <article
-                            key={plan.name}
+                            key={planKey}
                             className={`jnews-blocks-pricing-card${plan.featured ? ' is-featured' : ''}`}
                         >
                             {plan.featured && <span className="jenws-blocks-pricing-card__popular">
@@ -499,11 +527,13 @@ const JNewsPopupPricingPlan = ({ onClose, pricingUrl = '' }) => {
                                     </div>
                                     <div className="jnews-blocks-pricing-card__price-row">
                                         <span className="jnews-blocks-pricing-card__price">{plan.price}</span>
-                                        <span className="jnews-blocks-pricing-card__period">{__('/mo', 'jnews-blocks')}</span>
+                                        <span className="jnews-blocks-pricing-card__period">{plan.period}</span>
                                     </div>
                                     {plan.renewal && <p className="jnews-blocks-pricing-card__renewal">{plan.renewal}</p>}
                                 </div>
-                                <div
+                                <button
+                                    type="button"
+                                    disabled={isCheckoutDisabled}
                                     className="jnews-blocks-pricing-card__button"
                                     aria-disabled={isCheckoutDisabled}
                                     onClick={() => {
@@ -518,7 +548,7 @@ const JNewsPopupPricingPlan = ({ onClose, pricingUrl = '' }) => {
                                             <path d="M13.4596 5.24477C13.7135 4.99093 13.7135 4.57938 13.4596 4.32554L9.32304 0.188962C9.0692 -0.0648793 8.65765 -0.0648792 8.40381 0.188962C8.14996 0.442802 8.14996 0.85436 8.40381 1.1082L12.0808 4.78516L8.40381 8.46211C8.14997 8.71595 8.14997 9.12751 8.40381 9.38135C8.65765 9.63519 9.0692 9.63519 9.32305 9.38135L13.4596 5.24477ZM0 4.78516L5.68248e-08 5.43516L13 5.43516L13 4.78516L13 4.13516L-5.68248e-08 4.13516L0 4.78516Z" fill="white"/>
                                         </svg>
                                     </span>
-                                </div>
+                                </button>
                                 {checkoutError && (
                                     <div className="jnews-blocks-pricing-card__checkout-error">
                                         {checkoutError}

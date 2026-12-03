@@ -413,3 +413,54 @@ body.jnews-blocks-freemius-modal-open {
         margin-top: unset !important;
     }
 }
+
+.jnews-blocks-pricing-popup__validity {
+    display: flex;
+    width: fit-content;
+    margin: -2px auto 38px;
+    padding: 6px;
+    border: 1px solid #e8e8e8;
+    border-radius: 50px;
+    background: #f7f7f7;
+
+    button {
+        padding: 10px 24px;
+        border: 0;
+        border-radius: 50px;
+        background: transparent;
+        color: #000;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+
+        &[aria-pressed="true"] {
+            color: #fff;
+            background: #000;
+        }
+
+        &:focus-visible {
+            outline: 2px solid #4222dc;
+            outline-offset: 2px;
+        }
+    }
+}
+
+.jnews-blocks-pricing-card__price {
+    color: #000;
+    font-size: 48px;
+}
+
+.jnews-blocks-pricing-card__period {
+    color: #666;
+    font-size: 16px;
+}
+
+.jnews-blocks-pricing-card__renewal,
+.jnews-blocks-pricing-card__description {
+    color: #808080;
+    font-size: 15px;
+}
+
+.jnews-blocks-pricing-card__features svg {
+    flex-shrink: 0;
+}
