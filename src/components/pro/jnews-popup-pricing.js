@@ -412,6 +412,23 @@ const JNewsPopupPricingPlan = ({ onClose, pricingUrl = '' }) => {
     };
 
     const handleCheckout = (plan) => {
+        if (getPlanValidity(plan) === 'lifetime') {
+            const checkoutUrl = plan?.paypal_checkout_url;
+
+            if (!checkoutUrl) {
+                setCheckoutRequest({
+                    planKey: getPlanKey(plan),
+                    loading: false,
+                    error: __('Checkout is currently unavailable. Please try again later.', 'jnews-blocks'),
+                });
+                return;
+            }
+
+            setCheckoutRequest({ planKey: null, loading: false, error: '' });
+            window.open(checkoutUrl, '_blank', 'noopener,noreferrer');
+            return;
+        }
+
         if ('lemon_squeezy' === checkoutProvider) {
             handleLemonCheckout(plan);
             return;
