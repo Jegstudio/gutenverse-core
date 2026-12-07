@@ -472,7 +472,7 @@ class Api {
 		$response = wp_remote_request(
 			apply_filters(
 				'jnews_blocks_pricing_plan_endpoint',
-				GUTENVERSE_JNEWS_BLOCK_LIBRARY_URL . '/wp-json/jnews-tools/v1/pricing-plan-user'
+				GUTENVERSE_JNEWS_BLOCK_LIBRARY_URL . '/wp-json/jnews-tools/v2/pricing-plan-user'
 			),
 			array(
 				'method' => 'GET',
