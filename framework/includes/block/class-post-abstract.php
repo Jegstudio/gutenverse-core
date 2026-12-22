@@ -235,6 +235,15 @@ abstract class Post_Abstract extends Block_Abstract {
 	 */
 	public static function get_query( $attr, $exclude_current = false ) {
 		$attr = self::filter_attribute( $attr );
+		if ( array_key_exists( 'dateQuery', $attr ) ) {
+			$remaining = 50;
+			$date_query = self::validate_date_query( $attr['dateQuery'], 0, $remaining );
+			if ( false === $date_query ) {
+				// Fail closed: dropping an invalid restriction would broaden the results.
+				return array( 'result' => array(), 'next' => false, 'prev' => false, 'page' => 1, 'total_page' => 0 );
+			}
+			$attr['dateQuery'] = $date_query;
+		}
 		if ( self::is_jetpack_query( $attr ) ) {
 			$result = self::jetpack_query( $attr );
 		} else {
@@ -244,6 +253,101 @@ abstract class Post_Abstract extends Block_Abstract {
 		self::optimize_query( $result );
 
 		return $result;
+	}
+
+	/**
+	 * Rebuild date queries from a bounded schema, including arrays under time keys.
+	 *
+	 * @param mixed $query Date query group or clause.
+	 * @param int   $depth Current nesting depth.
+	 * @param int   $remaining Remaining clause budget.
+	 * @return array|false Validated query, or false for invalid input.
+	 */
+	private static function validate_date_query( $query, $depth, &$remaining ) {
+		if ( ! is_array( $query ) || $depth > 5 || --$remaining < 0 ) {
+			return false;
+		}
+		$ranges = array(
+			'year' => array( 1, 9999 ), 'month' => array( 1, 12 ), 'monthnum' => array( 1, 12 ),
+			'week' => array( 0, 53 ), 'w' => array( 0, 53 ), 'dayofyear' => array( 1, 366 ),
+			'day' => array( 1, 31 ), 'dayofweek' => array( 1, 7 ), 'dayofweek_iso' => array( 1, 7 ),
+			'hour' => array( 0, 23 ), 'minute' => array( 0, 59 ), 'second' => array( 0, 59 ),
+		);
+		$clean = array();
+		foreach ( $query as $key => $value ) {
+			if ( is_int( $key ) || ctype_digit( (string) $key ) ) {
+				$value = self::validate_date_query( $value, $depth + 1, $remaining );
+				if ( false === $value ) {
+					return false;
+				}
+			} elseif ( 'relation' === $key ) {
+				if ( ! is_string( $value ) || ! in_array( strtoupper( $value ), array( 'AND', 'OR' ), true ) ) {
+					return false;
+				}
+				$value = strtoupper( $value );
+			} elseif ( 'compare' === $key ) {
+				if ( ! is_string( $value ) || ! in_array( strtoupper( $value ), array( '=', '!=', '>', '>=', '<', '<=', 'IN', 'NOT IN', 'BETWEEN', 'NOT BETWEEN' ), true ) ) {
+					return false;
+				}
+				$value = strtoupper( $value );
+			} elseif ( 'column' === $key ) {
+				if ( ! in_array( $value, array( 'post_date', 'post_date_gmt', 'post_modified', 'post_modified_gmt' ), true ) ) {
+					return false;
+				}
+			} elseif ( 'inclusive' === $key ) {
+				if ( ! is_bool( $value ) ) {
+					return false;
+				}
+			} elseif ( 'before' === $key || 'after' === $key ) {
+				// These are date values, never nested query groups.
+				if ( is_string( $value ) ) {
+					if ( ! preg_match( '/\A(\d{4})-(\d{2})-(\d{2})\z/', $value, $parts ) || ! checkdate( (int) $parts[2], (int) $parts[3], (int) $parts[1] ) ) {
+						return false;
+					}
+				} elseif ( is_array( $value ) && ! empty( $value ) ) {
+					$date = array();
+					foreach ( $value as $part => $number ) {
+						if ( ! in_array( $part, array( 'year', 'month', 'day', 'hour', 'minute', 'second' ), true ) || ! self::valid_date_number( $number, $ranges[ $part ] ) ) {
+							return false;
+						}
+						$date[ $part ] = (int) $number;
+					}
+					if ( isset( $date['year'], $date['month'], $date['day'] ) && ! checkdate( $date['month'], $date['day'], $date['year'] ) ) {
+						return false;
+					}
+					$value = $date;
+				} else {
+					return false;
+				}
+			} elseif ( isset( $ranges[ $key ] ) ) {
+				$numbers = is_array( $value ) ? $value : array( $value );
+				if ( empty( $numbers ) || count( $numbers ) > 50 ) {
+					return false;
+				}
+				foreach ( $numbers as $number ) {
+					if ( ! self::valid_date_number( $number, $ranges[ $key ] ) ) {
+						return false;
+					}
+				}
+				$value = is_array( $value ) ? array_map( 'intval', array_values( $numbers ) ) : (int) $value;
+			} else {
+				return false;
+			}
+			$clean[ $key ] = $value;
+		}
+		return $clean;
+	}
+
+	/**
+	 * Validate an integer date component before casting it.
+	 *
+	 * @param mixed $value Component value.
+	 * @param array $range Inclusive bounds.
+	 * @return bool
+	 */
+	private static function valid_date_number( $value, $range ) {
+		return ( is_int( $value ) || ( is_string( $value ) && ctype_digit( $value ) && strlen( $value ) <= 4 ) )
+			&& $value >= $range[0] && $value <= $range[1];
 	}
 
 	/**
