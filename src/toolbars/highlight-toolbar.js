@@ -13,7 +13,7 @@ export const HighLightToolbar = (props) => {
     const hasFormatType = formatTypes.some(object => object.name === 'highlight-format/text-highlight');
     if(!hasFormatType){
         registerFormatType('highlight-format/text-highlight', {
-            title: 'Text Highlight',
+            title: __('Text Highlight', '--gctd--'),
             tagName: 'span',
             className: 'guten-text-highlight',
             edit: HighlightButton
@@ -46,7 +46,7 @@ export const HighlightButton = (props) => {
             <ToolbarGroup>
                 <ToolbarButton
                     icon= {<IconHighlightSVG/>}
-                    title="Text Highlight"
+                    title={__("Text Highlight", '--gctd--')}
                     onClick={() => {
                         const hasElement = value.formats.some((val,key) => {
                             const num = Number(key);
@@ -61,7 +61,7 @@ export const HighlightButton = (props) => {
                                     // For screen readers, will announce if formatting control is disabled.
                                     if ( format.title ) {
                                         // translators: %s: title of the formatting control
-                                        speak( sprintf( __( '%s removed.' ), format.title ), 'assertive' );
+                                        speak( sprintf( __( '%s removed.', '--gctd--' ), format.title ), 'assertive' );
                                     }
                                     newVal = removeFormat( newVal, format.type );
                                 }

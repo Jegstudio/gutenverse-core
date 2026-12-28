@@ -32,7 +32,7 @@ const GlobalStyleContent = (props) => {
                         title={__('Unlock Custom CSS', '--gctd--')}
                         description={__('Have a styling you need to fix? You can do your own custom CSS for each page.', '--gctd--')}
                         isOpen={true}
-                        permaLink={__('animation-effects/')}
+                        permaLink={__('animation-effects/', '--gctd--')}
                     />,
                     { ...props }
                 )}
@@ -45,7 +45,7 @@ const GlobalStyleContent = (props) => {
                         title={__('Unlock Custom JS', '--gctd--')}
                         description={__('Need to run a specific script? You can do your own custom JS for each page.', '--gctd--')}
                         isOpen={true}
-                        permaLink={__('animation-effects/')}
+                        permaLink={__('animation-effects/', '--gctd--')}
                     />,
                     { ...props }
                 )}

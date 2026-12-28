@@ -20,11 +20,11 @@ export const borderPanel = (props) => {
             options: [
                 {
                     value: 'normal',
-                    label: 'Normal'
+                    label: __('Normal', '--gctd--')
                 },
                 {
                     value: 'hover',
-                    label: 'Hover'
+                    label: __('Hover', '--gctd--')
                 }
             ],
             onChange: ({ __borderHover }) => setSwitcher({ ...switcher, border: __borderHover })

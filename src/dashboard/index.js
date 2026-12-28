@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import '../components/convert-to-svg/scoped-icon-encoder';
 import Navigation from './route/navigation';
 import Content from './route/content';
@@ -17,7 +18,7 @@ const loadGutenverseDashboard = () => {
     const showEventBanner = eventData?.banner && eventData?.url && !Number.isNaN(expired.getTime()) && today <= expired;
     const EventBanner = () => {
         return showEventBanner && <div className="event-banner-wrapper">
-            <a href={eventData?.url} target="_blank" rel="noreferrer" aria-label="Gutenverse event banner">
+            <a href={eventData?.url} target="_blank" rel="noreferrer" aria-label={__("Gutenverse event banner", '--gctd--')}>
                 <img
                     src={eventData?.banner}
                     alt=""

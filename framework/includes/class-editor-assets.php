@@ -226,6 +226,7 @@ class Editor_Assets {
 		if ( 'media' === $admin_runtime ) {
 			$config = apply_filters( 'gutenverse_admin_runtime_config', $config, $admin_runtime );
 		} else {
+			$config['serverBlockMetadata'] = Blocks::get_server_block_metadata();
 			$config = apply_filters( 'gutenverse_block_config', $config );
 		}
 

@@ -15,27 +15,27 @@ export const displayPanel = (props) => {
             options: [
                 {
                     value: 'block',
-                    label: 'Block'
+                    label: __('Block', '--gctd--')
                 },
                 {
                     value: 'flex',
-                    label: 'Flex'
+                    label: __('Flex', '--gctd--')
                 },
                 {
                     value: 'inline',
-                    label: 'Inline'
+                    label: __('Inline', '--gctd--')
                 },
                 {
                     value: 'inline-block',
-                    label: 'Inline Block'
+                    label: __('Inline Block', '--gctd--')
                 },
                 {
                     value: 'grid',
-                    label: 'Grid'
+                    label: __('Grid', '--gctd--')
                 },
                 {
                     value: 'none',
-                    label: 'None'
+                    label: __('None', '--gctd--')
                 },
             ],
         },
@@ -139,11 +139,11 @@ export const displayPanel = (props) => {
                     value: '100%'
                 },
                 {
-                    label: 'Auto',
+                    label: __('Auto', '--gctd--'),
                     value: 'auto'
                 },
                 {
-                    label: 'Inherit',
+                    label: __('Inherit', '--gctd--'),
                     value: 'inherit'
                 }
             ],
@@ -156,31 +156,31 @@ export const displayPanel = (props) => {
             allowDeviceControl: true,
             options: [
                 {
-                    label: 'Default',
+                    label: __('Default', '--gctd--'),
                     value: 'default'
                 },
                 {
-                    label: 'Start',
+                    label: __('Start', '--gctd--'),
                     value: 'flex-start'
                 },
                 {
-                    label: 'Center',
+                    label: __('Center', '--gctd--'),
                     value: 'center'
                 },
                 {
-                    label: 'End',
+                    label: __('End', '--gctd--'),
                     value: 'flex-end'
                 },
                 {
-                    label: 'Space Between',
+                    label: __('Space Between', '--gctd--'),
                     value: 'space-between'
                 },
                 {
-                    label: 'Space Around',
+                    label: __('Space Around', '--gctd--'),
                     value: 'space-around'
                 },
                 {
-                    label: 'Space Evenly',
+                    label: __('Space Evenly', '--gctd--'),
                     value: 'space-evenly'
                 },
             ],
@@ -229,23 +229,23 @@ export const displayPanel = (props) => {
             options: [
                 {
                     value: 'inherit',
-                    label: 'Default'
+                    label: __('Default', '--gctd--')
                 },
                 {
                     value: 'hidden',
-                    label: 'Hidden'
+                    label: __('Hidden', '--gctd--')
                 },
                 {
                     value: 'visible',
-                    label: 'Visible'
+                    label: __('Visible', '--gctd--')
                 },
                 {
                     value: 'scroll',
-                    label: 'Scroll'
+                    label: __('Scroll', '--gctd--')
                 },
                 {
                     value: 'auto',
-                    label: 'Auto'
+                    label: __('Auto', '--gctd--')
                 },
             ],
         },

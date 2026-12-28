@@ -1,4 +1,5 @@
 
+import { __ } from '@wordpress/i18n';
 import { useInstanceId } from '@wordpress/compose';
 import ControlHeadingSimple from '../part/control-heading-simple';
 import { Tooltip } from '@wordpress/components';
@@ -91,9 +92,7 @@ const SVGRadioControl = props => {
                                     />
                                     {item.svg}
                                     <div className="locked-overlay">
-                                        <div className="pro-warning">
-                                            PRO
-                                        </div>
+                                        <div className="pro-warning">{__("PRO", '--gctd--')}</div>
                                     </div>
                                 </label>, { id: id, item: item, onChange: onChange, value: value })}
                             </Tooltip>

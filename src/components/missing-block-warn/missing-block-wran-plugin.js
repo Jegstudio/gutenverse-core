@@ -347,7 +347,7 @@ const PluginItem = ({
     }
     return <div key={slug} className="plugin-item">
         {
-            incoming === '1' && <div className="ribbon">SOON</div>
+            incoming === '1' && <div className="ribbon">{__("SOON", '--gctd--')}</div>
         }
         {
             icon ? <div className="icon-wrapper">

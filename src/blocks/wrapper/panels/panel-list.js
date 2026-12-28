@@ -23,7 +23,7 @@ export const panelList = () => {
             tabRole: TabSetting
         },
         {
-            title: __('Wrapper Link', 'gutenverse'),
+            title: __('Wrapper Link', '--gctd--'),
             initialOpen: false,
             panelArray: panelLink,
             tabRole: TabSetting
@@ -68,7 +68,7 @@ export const panelList = () => {
             pro: true,
         },
         {
-            title: __('Mouse Move Effect', 'gutenverse'),
+            title: __('Mouse Move Effect', '--gctd--'),
             initialOpen: false,
             panelArray: mouseMoveEffectPanel,
             tabRole: TabSetting,
@@ -148,7 +148,7 @@ export const panelList = () => {
             tabRole: TabStyle
         },
         {
-            title: __('Condition', 'gutenverse'),
+            title: __('Condition', '--gctd--'),
             panelArray: conditionPanel,
             initialOpen: false,
             pro: true

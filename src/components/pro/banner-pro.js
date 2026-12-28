@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import { applyFilters } from '@wordpress/hooks';
 import ButtonUpgradePro from './button-upgrade-pro';
 import isEmpty from 'lodash/isEmpty';
@@ -48,7 +49,7 @@ const  BannerPro = ({
         return <>
             {
                 showEventBanner ? <div className="event-banner-wrapper">
-                    <a href={eventData?.url} target="_blank" rel="noreferrer" aria-label="Gutenverse event banner">
+                    <a href={eventData?.url} target="_blank" rel="noreferrer" aria-label={__("Gutenverse event banner", '--gctd--')}>
                         <img
                             src={eventBannerImage}
                             alt=""

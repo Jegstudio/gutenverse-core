@@ -1,7 +1,7 @@
 import { getBlockType, registerBlockType } from '@wordpress/blocks';
 import { doAction } from '@wordpress/hooks';
 import { isBlockActive } from 'gutenverse-core/helper';
-import { updateBlockList } from 'gutenverse-core/editor-helper';
+import { getBlockRegistrationSettings, updateBlockList } from 'gutenverse-core/editor-helper';
 export { dataStore } from 'gutenverse-core/store';
 
 const registerBlocks = () => {
@@ -13,10 +13,7 @@ const registerBlocks = () => {
         name && updateBlockList({ name, settings, metadata });
 
         if (window?.GutenverseConfig && name && !getBlockType(name) && isBlockActive(name)) {
-            registerBlockType(name, {
-                ...settings,
-                ...metadata
-            });
+            registerBlockType(name, getBlockRegistrationSettings(name, settings, metadata));
         }
     });
 };

@@ -16,11 +16,11 @@ export const buttonStylePanel = (props) => {
             options: [
                 {
                     value: 'normal',
-                    label: 'Normal'
+                    label: __('Normal', '--gctd--')
                 },
                 {
                     value: 'hover',
-                    label: 'Hover'
+                    label: __('Hover', '--gctd--')
                 }
             ],
             onChange: ({__styleHover}) => setSwitcher({...switcher, styleHover: __styleHover})

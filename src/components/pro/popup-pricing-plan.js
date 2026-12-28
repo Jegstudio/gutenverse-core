@@ -14,145 +14,145 @@ const LEMON_CHECKOUT_URL_API_PATH = 'gutenverse-client/v1/lemon-squeezy/checkout
 const LEMON_JS_URL = 'https://app.lemonsqueezy.com/js/lemon.js';
 const LEMON_SCRIPT_ID = 'gutenverse-lemon-squeezy-js';
 const BADGES = [
-    __('No Credit Card Required', 'gutenverse'),
-    __('Lifetime Support', 'gutenverse'),
-    __('Money-Back Guarantee', 'gutenverse'),
+    __('No Credit Card Required', '--gctd--'),
+    __('Lifetime Support', '--gctd--'),
+    __('Money-Back Guarantee', '--gctd--'),
 ];
 
 const FEATURES = {
     main: [
-        { label: __('1 Sites Licenses', 'gutenverse'), include: ['basic'] },
-        { label: __('10 Sites Licenses', 'gutenverse'), include: ['professional'] },
-        { label: __('100 Sites Licenses', 'gutenverse'), include: ['agency'] },
-        { label: __('1000 Sites Licenses', 'gutenverse'), include: ['enterprise'] },
-        { label: __('Priority Support', 'gutenverse'), include: ['all'] },
-        { label: __('Lifetime Updates', 'gutenverse'), include: ['all'] },
+        { label: __('1 Sites Licenses', '--gctd--'), include: ['basic'] },
+        { label: __('10 Sites Licenses', '--gctd--'), include: ['professional'] },
+        { label: __('100 Sites Licenses', '--gctd--'), include: ['agency'] },
+        { label: __('1000 Sites Licenses', '--gctd--'), include: ['enterprise'] },
+        { label: __('Priority Support', '--gctd--'), include: ['all'] },
+        { label: __('Lifetime Updates', '--gctd--'), include: ['all'] },
     ],
     essential_features: [
-        { label: __('User-First UI/UX', 'gutenverse'), include: ['all'] },
-        { label: __('FSE (Full Site Editing) Compatible', 'gutenverse'), include: ['all'] },
-        { label: __('Smooth Responsive Editor Preview', 'gutenverse'), include: ['all'] },
-        { label: __('Global Color & Typography', 'gutenverse'), include: ['all'] },
-        { label: __('Multipurpose Blocks', 'gutenverse'), include: ['all'], limited: ['basic'] },
-        { label: __('Form Blocks', 'gutenverse'), include: ['all'], limited: ['basic'] },
-        { label: __('News Blocks', 'gutenverse'), include: ['all'], limited: ['basic'] },
+        { label: __('User-First UI/UX', '--gctd--'), include: ['all'] },
+        { label: __('FSE (Full Site Editing) Compatible', '--gctd--'), include: ['all'] },
+        { label: __('Smooth Responsive Editor Preview', '--gctd--'), include: ['all'] },
+        { label: __('Global Color & Typography', '--gctd--'), include: ['all'] },
+        { label: __('Multipurpose Blocks', '--gctd--'), include: ['all'], limited: ['basic'] },
+        { label: __('Form Blocks', '--gctd--'), include: ['all'], limited: ['basic'] },
+        { label: __('News Blocks', '--gctd--'), include: ['all'], limited: ['basic'] },
     ],
     fse: [
-        { label: __('Latest Native WordPress Standard', 'gutenverse'), include: ['all'] },
-        { label: __('Seamless Editing', 'gutenverse'), include: ['all'] },
-        { label: __('Custom Editor Responsive Breakpoints', 'gutenverse'), include: ['all'] },
-        { label: __('Custom Header', 'gutenverse'), include: ['all'] },
-        { label: __('Custom Footer', 'gutenverse'), include: ['all'] },
-        { label: __('Custom Templates', 'gutenverse'), include: ['all'] },
-        { label: __('Custom Patterns', 'gutenverse'), include: ['all'] },
-        { label: __('Custom Pages', 'gutenverse'), include: ['all'] },
-        { label: __('Custom Archives', 'gutenverse'), include: ['all'] },
+        { label: __('Latest Native WordPress Standard', '--gctd--'), include: ['all'] },
+        { label: __('Seamless Editing', '--gctd--'), include: ['all'] },
+        { label: __('Custom Editor Responsive Breakpoints', '--gctd--'), include: ['all'] },
+        { label: __('Custom Header', '--gctd--'), include: ['all'] },
+        { label: __('Custom Footer', '--gctd--'), include: ['all'] },
+        { label: __('Custom Templates', '--gctd--'), include: ['all'] },
+        { label: __('Custom Patterns', '--gctd--'), include: ['all'] },
+        { label: __('Custom Pages', '--gctd--'), include: ['all'] },
+        { label: __('Custom Archives', '--gctd--'), include: ['all'] },
     ],
     demo: [
-        { label: __('10 Unibiz Demos'), include: ['basic'] },
-        { label: __('50 Unibiz Demos', 'gutenverse'), include: ['professional', 'agency', 'enterprise'] },
-        { label: __('350+ Section Template', 'gutenverse'), include: ['basic'] },
-        { label: __('800+ Section Template', 'gutenverse'), include: ['professional', 'agency', 'enterprise'] },
-        { label: __('25 Layouts', 'gutenverse'), include: ['basic'] },
-        { label: __('40 Layouts', 'gutenverse'), include: ['professional', 'agency', 'enterprise'] },
-        { label: __('4000+ Icons', 'gutenverse'), include: ['all'] },
-        { label: __('One Click Import', 'gutenverse'), include: ['all'] },
+        { label: __('10 Unibiz Demos', '--gctd--'), include: ['basic'] },
+        { label: __('50 Unibiz Demos', '--gctd--'), include: ['professional', 'agency', 'enterprise'] },
+        { label: __('350+ Section Template', '--gctd--'), include: ['basic'] },
+        { label: __('800+ Section Template', '--gctd--'), include: ['professional', 'agency', 'enterprise'] },
+        { label: __('25 Layouts', '--gctd--'), include: ['basic'] },
+        { label: __('40 Layouts', '--gctd--'), include: ['professional', 'agency', 'enterprise'] },
+        { label: __('4000+ Icons', '--gctd--'), include: ['all'] },
+        { label: __('One Click Import', '--gctd--'), include: ['all'] },
     ],
     animation: [
-        { label: __('Standard Animation Effects', 'gutenverse'), include: ['all'] },
-        { label: __('Responsive Animation Breakpoints', 'gutenverse'), include: ['all'] },
-        { label: __('Advanced Animation Effect', 'gutenverse'), include: ['all'], except: ['basic'] },
-        { label: __('Layout Animation', 'gutenverse'), include: ['all'], except: ['basic'] },
-        { label: __('Mouse Animation Effects', 'gutenverse'), include: ['all'], except: ['basic'] },
-        { label: __('Background Animation Effects', 'gutenverse'), include: ['all'], except: ['basic'] },
-        { label: __('Lottie Animation Support', 'gutenverse'), include: ['all'], except: ['basic'] },
+        { label: __('Standard Animation Effects', '--gctd--'), include: ['all'] },
+        { label: __('Responsive Animation Breakpoints', '--gctd--'), include: ['all'] },
+        { label: __('Advanced Animation Effect', '--gctd--'), include: ['all'], except: ['basic'] },
+        { label: __('Layout Animation', '--gctd--'), include: ['all'], except: ['basic'] },
+        { label: __('Mouse Animation Effects', '--gctd--'), include: ['all'], except: ['basic'] },
+        { label: __('Background Animation Effects', '--gctd--'), include: ['all'], except: ['basic'] },
+        { label: __('Lottie Animation Support', '--gctd--'), include: ['all'], except: ['basic'] },
     ],
     adv_script_style: [
-        { label: __('Advance Responsive Control', 'gutenverse'), include: ['all'] },
-        { label: __('Shape Divider', 'gutenverse'), include: ['all'] },
-        { label: __('Sticky Block', 'gutenverse'), include: ['all'], limited: ['basic'] },
-        { label: __('Advance Visual Effect & Styling', 'gutenverse'), include: ['all'], limited: ['basic'] },
-        { label: __('Custom JS & CSS Scripts', 'gutenverse'), include: ['all'], except: ['basic'] },
-        { label: __('Custom Font', 'gutenverse'), include: ['all'], except: ['basic'] },
+        { label: __('Advance Responsive Control', '--gctd--'), include: ['all'] },
+        { label: __('Shape Divider', '--gctd--'), include: ['all'] },
+        { label: __('Sticky Block', '--gctd--'), include: ['all'], limited: ['basic'] },
+        { label: __('Advance Visual Effect & Styling', '--gctd--'), include: ['all'], limited: ['basic'] },
+        { label: __('Custom JS & CSS Scripts', '--gctd--'), include: ['all'], except: ['basic'] },
+        { label: __('Custom Font', '--gctd--'), include: ['all'], except: ['basic'] },
     ],
     data_builder: [
-        { label: __('Mega Menu Builder', 'gutenverse'), include: ['all'], except: ['basic'] },
-        { label: __('Dynamic Data', 'gutenverse'), include: ['all'], except: ['basic'] },
-        { label: __('Conditional Logic Content', 'gutenverse'), include: ['all'], except: ['basic'] },
-        { label: __('Advance Slider', 'gutenverse'), include: ['all'], except: ['basic'] },
-        { label: __('Advance Tabs', 'gutenverse'), include: ['all'] },
+        { label: __('Mega Menu Builder', '--gctd--'), include: ['all'], except: ['basic'] },
+        { label: __('Dynamic Data', '--gctd--'), include: ['all'], except: ['basic'] },
+        { label: __('Conditional Logic Content', '--gctd--'), include: ['all'], except: ['basic'] },
+        { label: __('Advance Slider', '--gctd--'), include: ['all'], except: ['basic'] },
+        { label: __('Advance Tabs', '--gctd--'), include: ['all'] },
     ],
     popup: [
-        { label: __('Drag and drop Popup builder', 'gutenverse'), include: ['all'] },
-        { label: __('Popup Builder', 'gutenverse'), include: ['all'], limited: ['basic'] },
-        { label: __('Advance Trigger Options', 'gutenverse'), include: ['all'], except: ['basic'] },
+        { label: __('Drag and drop Popup builder', '--gctd--'), include: ['all'] },
+        { label: __('Popup Builder', '--gctd--'), include: ['all'], limited: ['basic'] },
+        { label: __('Advance Trigger Options', '--gctd--'), include: ['all'], except: ['basic'] },
     ],
     news: [
-        { label: __('Advance Posts Filter', 'gutenverse'), include: ['all'] },
-        { label: __('Advance Posts Sorting', 'gutenverse'), include: ['all'] },
-        { label: __('Advance Posts Blocks', 'gutenverse'), include: ['all'], limited: ['basic'] },
-        { label: __('Single Posts Blocks', 'gutenverse'), include: ['all'], limited: ['basic'] },
-        { label: __('News Archives Blocks', 'gutenverse'), include: ['all'], limited: ['basic'] },
-        { label: __('Unique Content Group', 'gutenverse'), include: ['all'], limited: ['basic'] },
-        { label: __('Auto Update RSS Blocks', 'gutenverse'), include: ['all'], except: ['basic'] },
-        { label: __('Single Post Pagination', 'gutenverse'), include: ['all'], except: ['basic'] },
+        { label: __('Advance Posts Filter', '--gctd--'), include: ['all'] },
+        { label: __('Advance Posts Sorting', '--gctd--'), include: ['all'] },
+        { label: __('Advance Posts Blocks', '--gctd--'), include: ['all'], limited: ['basic'] },
+        { label: __('Single Posts Blocks', '--gctd--'), include: ['all'], limited: ['basic'] },
+        { label: __('News Archives Blocks', '--gctd--'), include: ['all'], limited: ['basic'] },
+        { label: __('Unique Content Group', '--gctd--'), include: ['all'], limited: ['basic'] },
+        { label: __('Auto Update RSS Blocks', '--gctd--'), include: ['all'], except: ['basic'] },
+        { label: __('Single Post Pagination', '--gctd--'), include: ['all'], except: ['basic'] },
     ],
     form: [
-        { label: __('Basic Form Block & Builder', 'gutenverse'), include: ['all'] },
-        { label: __('Custom Actions', 'gutenverse'), include: ['all'] },
-        { label: __('Form Security & Compliance', 'gutenverse'), include: ['all'] },
-        { label: __('Email & Notifications', 'gutenverse'), include: ['all'] },
-        { label: __('Form Data Management', 'gutenverse'), include: ['all'] },
-        { label: __('Advance Form Logic & inputs', 'gutenverse'), include: ['all'], limited: ['basic'] },
-        { label: __('Advance Form Builder', 'gutenverse'), include: ['all'], limited: ['basic'] },
-        { label: __('Payment Form', 'gutenverse'), include: ['all'], except: ['basic'] },
-        { label: __('Multi Step Form', 'gutenverse'), include: ['all'], except: ['basic'] },
-        { label: __('Calculation Form', 'gutenverse'), include: ['all'], except: ['basic'] },
+        { label: __('Basic Form Block & Builder', '--gctd--'), include: ['all'] },
+        { label: __('Custom Actions', '--gctd--'), include: ['all'] },
+        { label: __('Form Security & Compliance', '--gctd--'), include: ['all'] },
+        { label: __('Email & Notifications', '--gctd--'), include: ['all'] },
+        { label: __('Form Data Management', '--gctd--'), include: ['all'] },
+        { label: __('Advance Form Logic & inputs', '--gctd--'), include: ['all'], limited: ['basic'] },
+        { label: __('Advance Form Builder', '--gctd--'), include: ['all'], limited: ['basic'] },
+        { label: __('Payment Form', '--gctd--'), include: ['all'], except: ['basic'] },
+        { label: __('Multi Step Form', '--gctd--'), include: ['all'], except: ['basic'] },
+        { label: __('Calculation Form', '--gctd--'), include: ['all'], except: ['basic'] },
     ],
     performance: [
-        { label: __('FSE Optimized', 'gutenverse'), include: ['all'] },
-        { label: __('Lightweight Assets', 'gutenverse'), include: ['all'] },
-        { label: __('Optimize DOM Size', 'gutenverse'), include: ['all'] },
-        { label: __('Modular & Minified JS/CSS', 'gutenverse'), include: ['all'] },
-        { label: __('Lazy Loading & Responsive Images', 'gutenverse'), include: ['all'] },
-        { label: __('Core Web Vitals Ready', 'gutenverse'), include: ['all'] },
-        { label: __('Smart Style File Management', 'gutenverse'), include: ['all'] },
-        { label: __('Instant Preload', 'gutenverse'), include: ['all'], except: ['basic'] },
+        { label: __('FSE Optimized', '--gctd--'), include: ['all'] },
+        { label: __('Lightweight Assets', '--gctd--'), include: ['all'] },
+        { label: __('Optimize DOM Size', '--gctd--'), include: ['all'] },
+        { label: __('Modular & Minified JS/CSS', '--gctd--'), include: ['all'] },
+        { label: __('Lazy Loading & Responsive Images', '--gctd--'), include: ['all'] },
+        { label: __('Core Web Vitals Ready', '--gctd--'), include: ['all'] },
+        { label: __('Smart Style File Management', '--gctd--'), include: ['all'] },
+        { label: __('Instant Preload', '--gctd--'), include: ['all'], except: ['basic'] },
     ],
     theme_builder: [
-        { label: __('Drag and Drop Themes Creation', 'gutenverse'), include: ['all'] },
-        { label: __('Advance Theme Styling & Customization', 'gutenverse'), include: ['all'] },
-        { label: __('Global Style & fonts Manager', 'gutenverse'), include: ['all'] },
-        { label: __('Modular & Minified JS/CSS', 'gutenverse'), include: ['all'] },
-        { label: __('Lazy Loading & Responsive Images', 'gutenverse'), include: ['all'] },
-        { label: __('Assets Manager', 'gutenverse'), include: ['all'] },
-        { label: __('One Click Export', 'gutenverse'), include: ['all'] },
+        { label: __('Drag and Drop Themes Creation', '--gctd--'), include: ['all'] },
+        { label: __('Advance Theme Styling & Customization', '--gctd--'), include: ['all'] },
+        { label: __('Global Style & fonts Manager', '--gctd--'), include: ['all'] },
+        { label: __('Modular & Minified JS/CSS', '--gctd--'), include: ['all'] },
+        { label: __('Lazy Loading & Responsive Images', '--gctd--'), include: ['all'] },
+        { label: __('Assets Manager', '--gctd--'), include: ['all'] },
+        { label: __('One Click Export', '--gctd--'), include: ['all'] },
     ]
 };
 
 const PLAN_DESCRIPTIONS = {
-    basic: __('Suitable for individual WordPress site users.', 'gutenverse'),
-    professional: __('Ideal for users who own multiple WordPress sites.', 'gutenverse'),
-    agency: __('Suitable for an agency who works for dozens of clients.', 'gutenverse'),
-    enterprise: __('Great for enterprises who manage a lot of websites.', 'gutenverse'),
+    basic: __('Suitable for individual WordPress site users.', '--gctd--'),
+    professional: __('Ideal for users who own multiple WordPress sites.', '--gctd--'),
+    agency: __('Suitable for an agency who works for dozens of clients.', '--gctd--'),
+    enterprise: __('Great for enterprises who manage a lot of websites.', '--gctd--'),
 };
 
 const FEATURE_GROUP_TITLES = {
-    main: __('', 'gutenverse'),
-    essential_features: __('Essential Features', 'gutenverse'),
-    fse: __('FSE (Full Site Editing)', 'gutenverse'),
-    demo: __('Demo & Library', 'gutenverse'),
-    animation: __('Animation', 'gutenverse'),
-    adv_script_style: __('Advanced Script & Style', 'gutenverse'),
-    data_builder: __('Data & Builder', 'gutenverse'),
-    popup: __('Popup', 'gutenverse'),
-    news: __('News', 'gutenverse'),
-    form: __('Form', 'gutenverse'),
-    performance: __('Performance Optimization', 'gutenverse'),
-    theme_builder: __('Themes Builder', 'gutenverse'),
+    main: __('', '--gctd--'),
+    essential_features: __('Essential Features', '--gctd--'),
+    fse: __('FSE (Full Site Editing)', '--gctd--'),
+    demo: __('Demo & Library', '--gctd--'),
+    animation: __('Animation', '--gctd--'),
+    adv_script_style: __('Advanced Script & Style', '--gctd--'),
+    data_builder: __('Data & Builder', '--gctd--'),
+    popup: __('Popup', '--gctd--'),
+    news: __('News', '--gctd--'),
+    form: __('Form', '--gctd--'),
+    performance: __('Performance Optimization', '--gctd--'),
+    theme_builder: __('Themes Builder', '--gctd--'),
 };
 
-const LIMITED_BADGE_LABEL = __('Limited', 'gutenverse');
+const LIMITED_BADGE_LABEL = __('Limited', '--gctd--');
 
 const FeatureStatusIcon = ({ isExcept }) => (
     <svg
@@ -232,20 +232,20 @@ const normalizePlan = (plan, { eventExpired = false } = {}) => {
         ...plan,
         name: plan?.label || plan?.name || '',
         featured: Boolean(plan?.is_featured) || slug === 'professional',
-        price: formatPrice(displayedMonthlyPrice, currency) || __('Contact Us', 'gutenverse'),
+        price: formatPrice(displayedMonthlyPrice, currency) || __('Contact Us', '--gctd--'),
         oldPrice: showDiscount ? formatPrice(regularMonthlyPrice, currency) : null,
         billed: sprintf(
-            __('Billed annually. Pay %s/year today', 'gutenverse'),
+            __('Billed annually. Pay %s/year today', '--gctd--'),
             formatPrice(billedAnnualPrice, currency)
         ),
         renewal: showDiscount
             ? sprintf(
-                __('Renew at regular rate %s/year', 'gutenverse'),
+                __('Renew at regular rate %s/year', '--gctd--'),
                 formatPrice(actualPrice, currency)
             )
             : null,
-        description: PLAN_DESCRIPTIONS[slug] || __('Upgrade to unlock more Gutenverse features.', 'gutenverse'),
-        sale: showDiscount ? sprintf(__('Sale %s%%', 'gutenverse'), discountAmount) : null,
+        description: PLAN_DESCRIPTIONS[slug] || __('Upgrade to unlock more Gutenverse features.', '--gctd--'),
+        sale: showDiscount ? sprintf(__('Sale %s%%', '--gctd--'), discountAmount) : null,
     };
 };
 
@@ -283,7 +283,7 @@ const ensureLemonSqueezyLoaded = () => {
 
     lemonScriptPromise = new Promise((resolve, reject) => {
         if (typeof document === 'undefined') {
-            reject(new Error(__('Lemon Squeezy checkout is not available.', 'gutenverse')));
+            reject(new Error(__('Lemon Squeezy checkout is not available.', '--gctd--')));
             return;
         }
 
@@ -298,7 +298,7 @@ const ensureLemonSqueezyLoaded = () => {
             }
 
             if (attempts >= maxAttempts) {
-                reject(new Error(__('Lemon Squeezy checkout script failed to initialize.', 'gutenverse')));
+                reject(new Error(__('Lemon Squeezy checkout script failed to initialize.', '--gctd--')));
                 return;
             }
 
@@ -320,7 +320,7 @@ const ensureLemonSqueezyLoaded = () => {
 
         script.addEventListener('load', checkReady);
         script.addEventListener('error', () => {
-            reject(new Error(__('Failed to load Lemon Squeezy checkout script.', 'gutenverse')));
+            reject(new Error(__('Failed to load Lemon Squeezy checkout script.', '--gctd--')));
         }, { once: true });
 
         checkReady();
@@ -506,7 +506,7 @@ const PopupPricingPlan = ({ onClose, pricingUrl = '', hideStandardPlan = false }
             const checkoutUrl = response?.checkout_url || '';
 
             if (!checkoutUrl) {
-                throw new Error(response?.message || __('No checkout URL returned.', 'gutenverse'));
+                throw new Error(response?.message || __('No checkout URL returned.', '--gctd--'));
             }
 
             const lemonCheckout = await ensureLemonSqueezyLoaded();
@@ -526,7 +526,7 @@ const PopupPricingPlan = ({ onClose, pricingUrl = '', hideStandardPlan = false }
             setCheckoutRequest({
                 planKey,
                 loading: false,
-                error: error?.message || __('Failed to request Lemon checkout URL.', 'gutenverse'),
+                error: error?.message || __('Failed to request Lemon checkout URL.', '--gctd--'),
             });
         }
     };
@@ -550,13 +550,13 @@ const PopupPricingPlan = ({ onClose, pricingUrl = '', hideStandardPlan = false }
         const checkoutOptions = getFreemiusCheckoutConfig(pricingPlan);
         const planKey = getPlanKey(plan);
         if (!checkoutOptions.public_key || !checkoutOptions.product_id || !plan?.plan_id || !plan?.pricing_id) {
-            setCheckoutRequest({ planKey, loading: false, error: __('Checkout is currently unavailable. Please try again later.', 'gutenverse') });
+            setCheckoutRequest({ planKey, loading: false, error: __('Checkout is currently unavailable. Please try again later.', '--gctd--') });
             return;
         }
 
 
         const openOptions = {
-            title: __('Gutenverse Checkout', 'gutenverse-pro'),
+            title: __('Gutenverse Checkout', '--gctd--'),
             plan_id: plan.plan_id,
             pricing_id: plan.pricing_id,
             billing_cycle: 'annual',
@@ -573,7 +573,7 @@ const PopupPricingPlan = ({ onClose, pricingUrl = '', hideStandardPlan = false }
             fsCheckoutRef.current.open(openOptions);
         } catch (error) {
             fsCheckoutRef.current = null;
-            setCheckoutRequest({ planKey, loading: false, error: __('Unable to open checkout. Please try again.', 'gutenverse') });
+            setCheckoutRequest({ planKey, loading: false, error: __('Unable to open checkout. Please try again.', '--gctd--') });
         }
     };
 
@@ -582,15 +582,15 @@ const PopupPricingPlan = ({ onClose, pricingUrl = '', hideStandardPlan = false }
             <button
                 type="button"
                 className="gutenverse-pricing-popup__close"
-                aria-label={__('Close pricing popup', 'gutenverse')}
+                aria-label={__('Close pricing popup', '--gctd--')}
                 onClick={() => onClose()}
             >
                 <IconCloseSVG size={20} />
             </button>
             <div className="gutenverse-pricing-popup__hero">
-                {hasPlans ? <><h2 className="gutenverse-pricing-popup__title">{__('Affordable Pricing Plan', 'gutenverse')}</h2>
+                {hasPlans ? <><h2 className="gutenverse-pricing-popup__title">{__('Affordable Pricing Plan', '--gctd--')}</h2>
                     <p className="gutenverse-pricing-popup__subtitle">
-                        {__('Gutenverse helps maximize your WordPress website\'s potential. Upgrade to PRO for more features.', 'gutenverse')}
+                        {__('Gutenverse helps maximize your WordPress website\'s potential. Upgrade to PRO for more features.', '--gctd--')}
                     </p>
                     <div className="gutenverse-pricing-popup__badges">
                         {BADGES.map((badge) => (
@@ -598,8 +598,8 @@ const PopupPricingPlan = ({ onClose, pricingUrl = '', hideStandardPlan = false }
                         ))}
                     </div></> : <>
                     <div className="gutenverse-pricing-popup__empty-state">
-                        <h2 className="gutenverse-pricing-popup__title">{__('Pricing plans are currently under maintenance.', 'gutenverse')}</h2>
-                        <p className="gutenverse-pricing-popup__subtitle">{__('Please check back soon. New plans will be available soon.', 'gutenverse')}</p>
+                        <h2 className="gutenverse-pricing-popup__title">{__('Pricing plans are currently under maintenance.', '--gctd--')}</h2>
+                        <p className="gutenverse-pricing-popup__subtitle">{__('Please check back soon. New plans will be available soon.', '--gctd--')}</p>
                     </div>
                 </>
                 }
@@ -620,7 +620,7 @@ const PopupPricingPlan = ({ onClose, pricingUrl = '', hideStandardPlan = false }
                             <div className="gutenverse-pricing-card__header">
                                 <h3>{plan.name}</h3>
                                 {plan.featured && (
-                                    <span className="gutenverse-pricing-card__pill">{__('Popular', 'gutenverse')}</span>
+                                    <span className="gutenverse-pricing-card__pill">{__('Popular', '--gctd--')}</span>
                                 )}
                             </div>
                             <div className="gutenverse-pricing-card__body">
@@ -629,7 +629,7 @@ const PopupPricingPlan = ({ onClose, pricingUrl = '', hideStandardPlan = false }
                                     {plan.sale && <span className="gutenverse-pricing-card__sale">{plan.sale}</span>}
                                     <div className="gutenverse-pricing-card__price-row">
                                         <span className="gutenverse-pricing-card__price">{plan.price}</span>
-                                        <span className="gutenverse-pricing-card__period">{__('/mo', 'gutenverse')}</span>
+                                        <span className="gutenverse-pricing-card__period">{__('/mo', '--gctd--')}</span>
                                     </div>
                                     <p className="gutenverse-pricing-card__billing">{plan.billed}</p>
                                     {plan.renewal && <p className="gutenverse-pricing-card__renewal">{plan.renewal}</p>}
@@ -643,7 +643,7 @@ const PopupPricingPlan = ({ onClose, pricingUrl = '', hideStandardPlan = false }
                                         }
                                     }}
                                 >
-                                    <span>{isRequestingCheckout ? __('Preparing Checkout...', 'gutenverse') : __('Purchase Now', 'gutenverse')}</span>
+                                    <span>{isRequestingCheckout ? __('Preparing Checkout...', '--gctd--') : __('Purchase Now', '--gctd--')}</span>
                                     <span aria-hidden="true">&#8250;</span>
                                 </div>
                                 {checkoutError && (

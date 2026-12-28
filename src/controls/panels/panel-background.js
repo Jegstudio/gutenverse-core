@@ -22,11 +22,11 @@ export const backgroundPanel = (props) => {
         options: [
             {
                 value: 'normal',
-                label: 'Normal'
+                label: __('Normal', '--gctd--')
             },
             {
                 value: 'hover',
-                label: 'Hover'
+                label: __('Hover', '--gctd--')
             }
         ],
         onChange: ({__bgHover}) => setSwitcher({...switcher, layout: __bgHover})

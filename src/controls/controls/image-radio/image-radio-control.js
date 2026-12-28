@@ -1,4 +1,5 @@
 
+import { __ } from '@wordpress/i18n';
 import { useInstanceId } from '@wordpress/compose';
 import ControlHeadingSimple from '../part/control-heading-simple';
 import { compose } from '@wordpress/compose';
@@ -74,9 +75,7 @@ const ImageRadioControl = props => {
                                 />
                                 {item.image}
                                 <div className="locked-overlay">
-                                    <div className="pro-warning">
-                                        PRO
-                                    </div>
+                                    <div className="pro-warning">{__("PRO", '--gctd--')}</div>
                                 </div>
                             </label>
                         );

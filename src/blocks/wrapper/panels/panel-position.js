@@ -22,23 +22,23 @@ export const positionPanel = (props) => {
             options: [
                 {
                     value: 'static',
-                    label: 'Static'
+                    label: __('Static', '--gctd--')
                 },
                 {
                     value: 'relative',
-                    label: 'Relative'
+                    label: __('Relative', '--gctd--')
                 },
                 {
                     value: 'absolute',
-                    label: 'Absolute'
+                    label: __('Absolute', '--gctd--')
                 },
                 {
                     value: 'fixed',
-                    label: 'Fixed'
+                    label: __('Fixed', '--gctd--')
                 },
                 {
                     value: 'sticky',
-                    label: 'Sticky'
+                    label: __('Sticky', '--gctd--')
                 },
             ],
         },

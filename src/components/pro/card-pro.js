@@ -38,8 +38,8 @@ const CardPro = ( {
                             text
                         ) : (
                             <>
-                                {__('Unlock Extra Features with', 'gutenverse-form')}
-                                <span> {__('Gutenverse PRO!', 'gutenverse-form')}</span>
+                                {__('Unlock Extra Features with', '--gctd--')}
+                                <span> {__('Gutenverse PRO!', '--gctd--')}</span>
                             </>
                         )}
                         <img className="guten-card-pro-blink" src={imgDir + '/banner-graphic-blink.png'} alt="Guten Card Pro Blink" />

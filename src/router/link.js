@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import { compose } from '@wordpress/compose';
 import { withDispatch } from '@wordpress/data';
 import { withSelect } from '@wordpress/data';
@@ -27,7 +28,7 @@ const Link = ({
                 <div className={className} onClick={setActive}>
                     <div className="setting-label" >
                         {children}
-                        <span className="pro-label">PRO</span>
+                        <span className="pro-label">{__("PRO", '--gctd--')}</span>
                     </div>
                 </div>, { to, className, onClick, children });
             return <ButtonPro />;
@@ -37,7 +38,7 @@ const Link = ({
                 <a href={to?.search} className={className} onClick={onClick}>
                     <div className="setting-label" >
                         {children}
-                        <span className="pro-label">PRO</span>
+                        <span className="pro-label">{__("PRO", '--gctd--')}</span>
                     </div>
                 </a>, { to, className, onClick, children });
             return <ButtonPro />;

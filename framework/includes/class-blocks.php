@@ -31,6 +31,36 @@ class Blocks {
 	}
 
 	/**
+	 * Metadata already registered and localized by WordPress.
+	 * The editor also uses it for the list of disabled or unregistered blocks.
+	 *
+	 * @return array
+	 */
+	public static function get_server_block_metadata() {
+
+		error_log( 'get_server_block_metadata------' );
+		$metadata = array();
+		$blocks   = \WP_Block_Type_Registry::get_instance()->get_all_registered();
+
+		foreach ( $blocks as $name => $block ) {
+			$namespace = explode( '/', $name, 2 )[0];
+			if ( ! in_array( $namespace, array( 'gutenverse', 'gutenverse-pro', 'jnews-blocks' ), true ) ) {
+				continue;
+			}
+
+			error_log( print_r( $block, true ) );
+
+			foreach ( array( 'title', 'description', 'keywords' ) as $field ) {
+				if ( ! empty( $block->$field ) ) {
+					$metadata[ $name ][ $field ] = $block->$field;
+				}
+			}
+		}
+
+		return $metadata;
+	}
+
+	/**
 	 * Gutenverse categories
 	 *
 	 * @return array

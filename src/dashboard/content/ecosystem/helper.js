@@ -27,13 +27,13 @@ export const getPluginDeps = (installed, plugins, requiresPluginData) => {
 
     if (!canInstall) {
         if (missingPlugins.length === 1) {
-            depsString = <>Please activate <b>{missingPlugins[0]}</b> before activating this plugin.</>;
+            depsString = <>{__("Please activate ", '--gctd--')}<b>{missingPlugins[0]}</b>{__(" before activating this plugin.", '--gctd--')}</>;
         } else if (missingPlugins.length === 2) {
-            depsString = <>Please activate <b>{missingPlugins[0]}</b> and <b>{missingPlugins[1]}</b> before activating this plugin.</>;
+            depsString = <>{__("Please activate ", '--gctd--')}<b>{missingPlugins[0]}</b>{__(" and ", '--gctd--')}<b>{missingPlugins[1]}</b>{__(" before activating this plugin.", '--gctd--')}</>;
         } else {
             const last = missingPlugins[missingPlugins.length - 1];
             const rest = missingPlugins.slice(0, -1);
-            depsString = <>Please activate {rest.map((plugin, index) => <span key={index}><b>{plugin}</b>, </span>)}and <b>{last}</b> before activating this plugin.</>;
+            depsString = <>{__("Please activate ", '--gctd--')}{rest.map((plugin, index) => <span key={index}><b>{plugin}</b>, </span>)}{__("and ", '--gctd--')}<b>{last}</b>{__(" before activating this plugin.", '--gctd--')}</>;
         }
     }
 
@@ -59,14 +59,14 @@ export const PluginAction = ({ action, plugin, skipFilter }) => {
             'gutenverse.button.pro.banner',
             <a href={PRO_PRICING_URL} className="install-action upgrade-button" target="_blank" rel="noreferrer">
                 <Crown />
-                <span>Upgrade To Pro</span>
+                <span>{__("Upgrade To Pro", '--gctd--')}</span>
             </a>,
             <a href={PRO_PRICING_URL} className="install-action upgrade-button expired" target="_blank" rel="noreferrer">
-                <span>Renew License</span>
+                <span>{__("Renew License", '--gctd--')}</span>
             </a>,
             <>{action}</>,
             <a href={PRO_PRICING_URL} className="install-action upgrade-button upgrade-plan" target="_blank" rel="noreferrer">
-                <span>Upgrade Plan Now</span>
+                <span>{__("Upgrade Plan Now", '--gctd--')}</span>
             </a>,
             availableLicenseTier
         );

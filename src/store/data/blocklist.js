@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import { createReduxStore, combineReducers, register } from '@wordpress/data';
 import { applyFilters } from '@wordpress/hooks';
 import { IconSectionSliderSVG } from 'gutenverse-core/icons';
@@ -13,7 +14,7 @@ const PRO_STATE_DEFAULT = [
     // },
     {
         name: 'gutenverse/section-slider',
-        title: 'Section Slider',
+        title: __('Section Slider', '--gctd--'),
         category: 'gutenverse-structure',
         icon: <IconSectionSliderSVG />,
         pro: true,

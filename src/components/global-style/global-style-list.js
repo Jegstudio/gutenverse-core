@@ -46,7 +46,7 @@ const GlobalStyleList = (props) => {
 
     return <div className="drawer-content-wrapper">
         {!additionalSettings.includes(stage) && <GlobalVariableList {...props} />}
-        <h3>{__('Additional Settings', 'gutenverse-pro')}</h3>
+        <h3>{__('Additional Settings', '--gctd--')}</h3>
         <div className={'global-style-options'}>
             {applyFilters('gutenverse.after.global.style', lockedSettings, {additionalSettings, ...props})}
         </div>

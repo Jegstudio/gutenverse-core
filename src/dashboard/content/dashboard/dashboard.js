@@ -148,7 +148,7 @@ const DefaultDashboard = () => {
                                             <svg width="15" height="13" viewBox="0 0 15 13" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path opacity="0.6" d="M13.1427 0H2.13391C1.37499 0 0.757812 0.7176 0.757812 1.6V11.2C0.757812 12.0824 1.37499 12.8 2.13391 12.8H13.1427C13.9016 12.8 14.5187 12.0824 14.5187 11.2V1.6C14.5187 0.7176 13.9016 0 13.1427 0ZM13.1427 1.6V2.0088L7.63828 6.9872L2.13391 2.0096V1.6H13.1427ZM2.13391 11.2V4.0352L7.21582 8.6312C7.3363 8.74124 7.48507 8.80105 7.63828 8.80105C7.79149 8.80105 7.94026 8.74124 8.06074 8.6312L13.1427 4.0352L13.144 11.2H2.13391Z" fill="#99A2A9" />
                                             </svg>
-                                            <input type="text" placeholder="Your Email Address" value={email} disabled={loading} onChange={(e) => setEmail(e.target.value)} />
+                                            <input type="text" placeholder={__("Your Email Address", '--gctd--')} value={email} disabled={loading} onChange={(e) => setEmail(e.target.value)} />
                                         </div>
                                         <div className={`btn ${done ? 'done' : ''}`} onClick={onSubscribe}>
                                             {loading ? done ? <div className="checkmark"></div> : <div className="loader"></div> : __('Subscribe', '--gctd--')}

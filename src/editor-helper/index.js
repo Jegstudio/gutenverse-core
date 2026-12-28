@@ -429,12 +429,36 @@ export const setControlStyle = ({
     }
 };
 
+// Blocks with custom JavaScript metadata (including social-share children)
+// and blocks without a PHP registration keep their client-defined fields.
+const getServerBlockMetadata = (name, metadata) => {
+    if (metadata?.name !== name) {
+        return {};
+    }
+
+    const serverMetadata = window.GutenverseConfig?.serverBlockMetadata || window.GutenverseDashboard?.serverBlockMetadata;
+    return serverMetadata?.[name] || {};
+};
+
+// WordPress merges the server block definition before the client settings.
+// Keep its translated fields by omitting their original block.json values.
+export const getBlockRegistrationSettings = (name, settings, metadata) => {
+    const clientMetadata = { ...metadata };
+    const serverMetadata = getServerBlockMetadata(name, metadata);
+
+    Object.keys(serverMetadata).forEach(field => {
+        delete clientMetadata[field];
+    });
+
+    return { ...settings, ...clientMetadata };
+};
+
 export const updateBlockList = ({ name, settings, metadata }, pro = false) => {
     dispatch('gutenverse/blocklist')?.updateList({
         name,
         pro,
-        ...settings,
-        ...metadata
+        ...getServerBlockMetadata(name, metadata),
+        ...getBlockRegistrationSettings(name, settings, metadata)
     });
 };
 

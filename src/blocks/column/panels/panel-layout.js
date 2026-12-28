@@ -63,31 +63,31 @@ export const layoutPanel = ({ elementId, forceColumnHundred }) => {
             allowDeviceControl: true,
             options: [
                 {
-                    label: 'Default',
+                    label: __('Default', '--gctd--'),
                     value: 'default'
                 },
                 {
-                    label: 'Top',
+                    label: __('Top', '--gctd--'),
                     value: 'flex-start'
                 },
                 {
-                    label: 'Middle',
+                    label: __('Middle', '--gctd--'),
                     value: 'center'
                 },
                 {
-                    label: 'Bottom',
+                    label: __('Bottom', '--gctd--'),
                     value: 'flex-end'
                 },
                 {
-                    label: 'Space Between',
+                    label: __('Space Between', '--gctd--'),
                     value: 'space-between'
                 },
                 {
-                    label: 'Space Around',
+                    label: __('Space Around', '--gctd--'),
                     value: 'space-around'
                 },
                 {
-                    label: 'Space Evenly',
+                    label: __('Space Evenly', '--gctd--'),
                     value: 'space-evenly'
                 },
             ],
@@ -99,31 +99,31 @@ export const layoutPanel = ({ elementId, forceColumnHundred }) => {
             allowDeviceControl: true,
             options: [
                 {
-                    label: 'Default',
+                    label: __('Default', '--gctd--'),
                     value: 'default'
                 },
                 {
-                    label: 'Start',
+                    label: __('Start', '--gctd--'),
                     value: 'flex-start'
                 },
                 {
-                    label: 'Center',
+                    label: __('Center', '--gctd--'),
                     value: 'center'
                 },
                 {
-                    label: 'End',
+                    label: __('End', '--gctd--'),
                     value: 'flex-end'
                 },
                 {
-                    label: 'Space Between',
+                    label: __('Space Between', '--gctd--'),
                     value: 'space-between'
                 },
                 {
-                    label: 'Space Around',
+                    label: __('Space Around', '--gctd--'),
                     value: 'space-around'
                 },
                 {
-                    label: 'Space Evenly',
+                    label: __('Space Evenly', '--gctd--'),
                     value: 'space-evenly'
                 },
             ],

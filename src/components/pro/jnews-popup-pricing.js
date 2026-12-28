@@ -14,40 +14,40 @@ const JNEWS_LEMON_CHECKOUT_URL_API_PATH = 'gutenverse-client/v1/lemon-squeezy/jn
 const JNEWS_LEMON_JS_URL = 'https://app.lemonsqueezy.com/js/lemon.js';
 const JNEWS_LEMON_SCRIPT_ID = 'gutenverse-lemon-squeezy-js';
 const JNEWS_BADGES = [
-    __('All Features Included', 'jnews-blocks'),
-    __('Dedicated Support', 'jnews-blocks'),
-    __('Money-Back Guarantee', 'jnews-blocks'),
+    __('All Features Included', '--gctd--'),
+    __('Dedicated Support', '--gctd--'),
+    __('Money-Back Guarantee', '--gctd--'),
 ];
 
 const JNEWS_FEATURES = {
     main: [
-        { label: __('1 Sites Licenses', 'jnews-blocks'), include: ['personal'] },
-        { label: __('10 Sites Licenses', 'jnews-blocks'), include: ['professional'] },
-        { label: __('100 Sites Licenses', 'jnews-blocks'), include: ['agency'] },
-        { label: __('99+ Demos', 'jnews-blocks'), include: ['all'] },
-        { label: __('20+ JNews Block Demos', 'jnews-blocks'), include: ['all'] },
-        { label: __('1 year priority support', 'jnews-blocks'), include: ['all'] },
-        { label: __('Priority updates & new features', 'jnews-blocks'), include: ['all'] },
-        { label: __('JNews Block', 'jnews-blocks'), include: ['all'] },
-        { label: __('WordPress Block Editor', 'jnews-blocks'), include: ['all'] },
-        { label: __('Full Site Editing', 'jnews-blocks'), include: ['all'] },
-        { label: __('Speed optimizer', 'jnews-blocks'), include: ['all'] },
-        { label: __('SEO optimizer', 'jnews-blocks'), include: ['all'] },
-        { label: __('2x faster performance', 'jnews-blocks'), include: ['all'] },
+        { label: __('1 Sites Licenses', '--gctd--'), include: ['personal'] },
+        { label: __('10 Sites Licenses', '--gctd--'), include: ['professional'] },
+        { label: __('100 Sites Licenses', '--gctd--'), include: ['agency'] },
+        { label: __('99+ Demos', '--gctd--'), include: ['all'] },
+        { label: __('20+ JNews Block Demos', '--gctd--'), include: ['all'] },
+        { label: __('1 year priority support', '--gctd--'), include: ['all'] },
+        { label: __('Priority updates & new features', '--gctd--'), include: ['all'] },
+        { label: __('JNews Block', '--gctd--'), include: ['all'] },
+        { label: __('WordPress Block Editor', '--gctd--'), include: ['all'] },
+        { label: __('Full Site Editing', '--gctd--'), include: ['all'] },
+        { label: __('Speed optimizer', '--gctd--'), include: ['all'] },
+        { label: __('SEO optimizer', '--gctd--'), include: ['all'] },
+        { label: __('2x faster performance', '--gctd--'), include: ['all'] },
     ],
 };
 
 const JNEWS_PLAN_DESCRIPTIONS = {
-    personal: __('Suitable for single site publishing.', 'jnews-blocks'),
-    professional: __('Best for growing publishers and lean teams.', 'jnews-blocks'),
-    agency: __('Built for agencies managing many sites.', 'jnews-blocks'),
+    personal: __('Suitable for single site publishing.', '--gctd--'),
+    professional: __('Best for growing publishers and lean teams.', '--gctd--'),
+    agency: __('Built for agencies managing many sites.', '--gctd--'),
 };
 
 const JNEWS_FEATURE_GROUP_TITLES = {
-    main: __('', 'jnews-blocks'),
+    main: __('', '--gctd--'),
 };
 
-const JNEWS_LIMITED_BADGE_LABEL = __('Limited', 'jnews-blocks');
+const JNEWS_LIMITED_BADGE_LABEL = __('Limited', '--gctd--');
 
 const formatPrice = (value, currency = 'USD') => {
     if (typeof value !== 'number' || Number.isNaN(value)) {
@@ -92,20 +92,20 @@ const normalizePlan = (plan, { eventExpired = false } = {}) => {
         ...plan,
         name: plan?.label || plan?.name || '',
         featured: Boolean(plan?.is_featured) || slug === 'professional',
-        price: formatPrice(displayedMonthlyPrice, currency) || __('Contact Us', 'jnews-blocks'),
+        price: formatPrice(displayedMonthlyPrice, currency) || __('Contact Us', '--gctd--'),
         oldPrice: showDiscount ? formatPrice(regularMonthlyPrice, currency) : null,
         billed: '',
         renewal: showDiscount
             ? sprintf(
-                __('Renew at regular rate %s/year', 'jnews-blocks'),
+                __('Renew at regular rate %s/year', '--gctd--'),
                 formatPrice(actualPrice, currency)
             )
             : sprintf(
-                __('Renew at regular rate %s/year', 'jnews-blocks'),
+                __('Renew at regular rate %s/year', '--gctd--'),
                 formatPrice(actualPrice, currency)
             ),
-        description: JNEWS_PLAN_DESCRIPTIONS[slug] || __('Upgrade to unlock more JNews Blocks features.', 'jnews-blocks'),
-        sale: showDiscount ? sprintf(__('%s%% off', 'jnews-blocks'), discountAmount) : null,
+        description: JNEWS_PLAN_DESCRIPTIONS[slug] || __('Upgrade to unlock more JNews Blocks features.', '--gctd--'),
+        sale: showDiscount ? sprintf(__('%s%% off', '--gctd--'), discountAmount) : null,
     };
 };
 
@@ -143,7 +143,7 @@ const ensureLemonSqueezyLoaded = () => {
 
     lemonScriptPromise = new Promise((resolve, reject) => {
         if (typeof document === 'undefined') {
-            reject(new Error(__('Lemon Squeezy checkout is not available.', 'jnews-blocks')));
+            reject(new Error(__('Lemon Squeezy checkout is not available.', '--gctd--')));
             return;
         }
 
@@ -158,7 +158,7 @@ const ensureLemonSqueezyLoaded = () => {
             }
 
             if (attempts >= maxAttempts) {
-                reject(new Error(__('Lemon Squeezy checkout script failed to initialize.', 'jnews-blocks')));
+                reject(new Error(__('Lemon Squeezy checkout script failed to initialize.', '--gctd--')));
                 return;
             }
 
@@ -180,7 +180,7 @@ const ensureLemonSqueezyLoaded = () => {
 
         script.addEventListener('load', checkReady);
         script.addEventListener('error', () => {
-            reject(new Error(__('Failed to load Lemon Squeezy checkout script.', 'jnews-blocks')));
+            reject(new Error(__('Failed to load Lemon Squeezy checkout script.', '--gctd--')));
         }, { once: true });
 
         checkReady();
@@ -364,7 +364,7 @@ const JNewsPopupPricingPlan = ({ onClose, pricingUrl = '' }) => {
             const checkoutUrl = response?.checkout_url || '';
 
             if (!checkoutUrl) {
-                throw new Error(response?.message || __('No checkout URL returned.', 'jnews-blocks'));
+                throw new Error(response?.message || __('No checkout URL returned.', '--gctd--'));
             }
 
             const lemonCheckout = await ensureLemonSqueezyLoaded();
@@ -384,7 +384,7 @@ const JNewsPopupPricingPlan = ({ onClose, pricingUrl = '' }) => {
             setCheckoutRequest({
                 planKey,
                 loading: false,
-                error: error?.message || __('Failed to request Lemon checkout URL.', 'jnews-blocks'),
+                error: error?.message || __('Failed to request Lemon checkout URL.', '--gctd--'),
             });
         }
     };
@@ -408,13 +408,13 @@ const JNewsPopupPricingPlan = ({ onClose, pricingUrl = '' }) => {
         const checkoutOptions = getFreemiusCheckoutConfig(pricingPlan);
         const planKey = getPlanKey(plan);
         if (!checkoutOptions.public_key || !checkoutOptions.product_id || !plan?.plan_id || !plan?.pricing_id) {
-            setCheckoutRequest({ planKey, loading: false, error: __('Checkout is currently unavailable. Please try again later.', 'jnews-blocks') });
+            setCheckoutRequest({ planKey, loading: false, error: __('Checkout is currently unavailable. Please try again later.', '--gctd--') });
             return;
         }
 
 
         const openOptions = {
-            title: __('JNews Blocks Checkout', 'jnews-blocks'),
+            title: __('JNews Blocks Checkout', '--gctd--'),
             plan_id: plan.plan_id,
             pricing_id: plan.pricing_id,
             billing_cycle: 'annual',
@@ -431,7 +431,7 @@ const JNewsPopupPricingPlan = ({ onClose, pricingUrl = '' }) => {
             fsCheckoutRef.current.open(openOptions);
         } catch (error) {
             fsCheckoutRef.current = null;
-            setCheckoutRequest({ planKey, loading: false, error: __('Unable to open checkout. Please try again.', 'jnews-blocks') });
+            setCheckoutRequest({ planKey, loading: false, error: __('Unable to open checkout. Please try again.', '--gctd--') });
         }
     };
 
@@ -440,15 +440,15 @@ const JNewsPopupPricingPlan = ({ onClose, pricingUrl = '' }) => {
             <button
                 type="button"
                 className="jnews-blocks-pricing-popup__close"
-                aria-label={__('Close pricing popup', 'jnews-blocks')}
+                aria-label={__('Close pricing popup', '--gctd--')}
                 onClick={() => onClose()}
             >
                 <IconCloseSVG size={20} />
             </button>
             <div className="jnews-blocks-pricing-popup__hero">
-                {hasPlans ? <><h2 className="jnews-blocks-pricing-popup__title">{__('Simple Pricing, Everything Included', 'jnews-blocks')}</h2>
+                {hasPlans ? <><h2 className="jnews-blocks-pricing-popup__title">{__('Simple Pricing, Everything Included', '--gctd--')}</h2>
                     <p className="jnews-blocks-pricing-popup__subtitle">
-                        {__('The full JNews Twenty experience at any scale. No features held back.', 'jnews-blocks')}
+                        {__('The full JNews Twenty experience at any scale. No features held back.', '--gctd--')}
                     </p>
                     <div className="jnews-blocks-pricing-popup__badges">
                         {JNEWS_BADGES.map((badge) => (
@@ -456,8 +456,8 @@ const JNewsPopupPricingPlan = ({ onClose, pricingUrl = '' }) => {
                         ))}
                     </div></> : <>
                     <div className="jnews-blocks-pricing-popup__empty-state">
-                        <h2 className="jnews-blocks-pricing-popup__title">{__('Pricing plans are currently under maintenance.', 'jnews-blocks')}</h2>
-                        <p className="jnews-blocks-pricing-popup__subtitle">{__('Please check back soon. New plans will be available soon.', 'jnews-blocks')}</p>
+                        <h2 className="jnews-blocks-pricing-popup__title">{__('Pricing plans are currently under maintenance.', '--gctd--')}</h2>
+                        <p className="jnews-blocks-pricing-popup__subtitle">{__('Please check back soon. New plans will be available soon.', '--gctd--')}</p>
                     </div>
                 </>
                 }
@@ -486,7 +486,7 @@ const JNewsPopupPricingPlan = ({ onClose, pricingUrl = '' }) => {
                                         </clipPath>
                                     </defs>
                                 </svg>
-                                {__('Popular Plan', 'jnews-blocks')}
+                                {__('Popular Plan', '--gctd--')}
                             </span>}
                             <div className="jnews-blocks-pricing-card__header">
                                 <h3>{plan.name}</h3>
@@ -499,7 +499,7 @@ const JNewsPopupPricingPlan = ({ onClose, pricingUrl = '' }) => {
                                     </div>
                                     <div className="jnews-blocks-pricing-card__price-row">
                                         <span className="jnews-blocks-pricing-card__price">{plan.price}</span>
-                                        <span className="jnews-blocks-pricing-card__period">{__('/mo', 'jnews-blocks')}</span>
+                                        <span className="jnews-blocks-pricing-card__period">{__('/mo', '--gctd--')}</span>
                                     </div>
                                     {plan.renewal && <p className="jnews-blocks-pricing-card__renewal">{plan.renewal}</p>}
                                 </div>
@@ -512,7 +512,7 @@ const JNewsPopupPricingPlan = ({ onClose, pricingUrl = '' }) => {
                                         }
                                     }}
                                 >
-                                    <span>{isRequestingCheckout ? __('Preparing Checkout...', 'jnews-blocks') : __('Purchase Now', 'jnews-blocks')}</span>
+                                    <span>{isRequestingCheckout ? __('Preparing Checkout...', '--gctd--') : __('Purchase Now', '--gctd--')}</span>
                                     <span aria-hidden="true" style={{fontSize: '13px'}}>
                                         <svg width="14" height="10" viewBox="0 0 14 10" fill="none" xmlns="http://www.w3.org/2000/svg">
                                             <path d="M13.4596 5.24477C13.7135 4.99093 13.7135 4.57938 13.4596 4.32554L9.32304 0.188962C9.0692 -0.0648793 8.65765 -0.0648792 8.40381 0.188962C8.14996 0.442802 8.14996 0.85436 8.40381 1.1082L12.0808 4.78516L8.40381 8.46211C8.14997 8.71595 8.14997 9.12751 8.40381 9.38135C8.65765 9.63519 9.0692 9.63519 9.32305 9.38135L13.4596 5.24477ZM0 4.78516L5.68248e-08 5.43516L13 5.43516L13 4.78516L13 4.13516L-5.68248e-08 4.13516L0 4.78516Z" fill="white"/>

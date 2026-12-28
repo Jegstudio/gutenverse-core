@@ -53,7 +53,7 @@ const PopupInsufficientTier = ({
         const { licenseKey } = getLicenseVerifyRequestData();
 
         if (!licenseKey) {
-            throw new Error(__('Active license key is not available on this site.', 'gutenverse-pro'));
+            throw new Error(__('Active license key is not available on this site.', '--gctd--'));
         }
 
         return apiFetch({
@@ -63,7 +63,7 @@ const PopupInsufficientTier = ({
             const licenseId = `${data?.license_id || ''}`.trim();
 
             if (!licenseId) {
-                throw new Error(data?.message || __('Unable to find the upgrade license for this site.', 'gutenverse-pro'));
+                throw new Error(data?.message || __('Unable to find the upgrade license for this site.', '--gctd--'));
             }
 
             return licenseId;
@@ -117,7 +117,7 @@ const PopupInsufficientTier = ({
                 const targetUrl = buildUpgradeLoginUrl(licenseId);
 
                 if (!targetUrl) {
-                    throw new Error(__('Upgrade server URL is not configured.', 'gutenverse-pro'));
+                    throw new Error(__('Upgrade server URL is not configured.', '--gctd--'));
                 }
 
                 if (upgradeWindow) {
@@ -133,7 +133,7 @@ const PopupInsufficientTier = ({
                     upgradeWindow.close();
                 }
 
-                window.alert(error?.message || __('Unable to open the upgrade page.', 'gutenverse-pro'));
+                window.alert(error?.message || __('Unable to open the upgrade page.', '--gctd--'));
             });
     };
     return active && (
@@ -152,7 +152,7 @@ const PopupInsufficientTier = ({
                         <IconCloseSVG size={20} />
                     </div>
                     <div className="content">
-                        <p className="sub-title">{__('UPGRADE REQUIRED', 'gutenverse')}</p>
+                        <p className="sub-title">{__('UPGRADE REQUIRED', '--gctd--')}</p>
                         <h3 className="details">{description}</h3>
                         <a
                             onClick={handleUpgradeLicenseClick}

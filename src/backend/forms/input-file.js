@@ -13,7 +13,7 @@ const ControlFile = (props) => {
     };
     useEffect(() => {
         const fontFrame = wp?.media({
-            title: 'Select or Upload Media',
+            title: __('Select or Upload Media', '--gctd--'),
             button: {
                 text: 'Select for Font File'
             },
@@ -54,7 +54,7 @@ const ControlFile = (props) => {
         <label className="control-title" htmlFor={`${id}-${uuid}`} style={customLabel}>{title} {isRequired && <span style={{color:'red'}}> *</span>}</label>
         <div className="input-file-wrapper">
             <input type="text" className="input-file-text" value={inputValue}  id={`${id}-${uuid}`} onChange={handleUpdate}/>
-            <button onClick={() => selectItem(fileFrame)} className="input-file-button" >{__('Choose File', 'gtb')}</button>
+            <button onClick={() => selectItem(fileFrame)} className="input-file-button" >{__('Choose File', '--gctd--')}</button>
         </div>
         {description !== '' && <span className="control-description">
             {description}

@@ -188,7 +188,7 @@ const FontControl = (props) => {
 
         if (group.label === 'Custom Font' && options.length === 0) {
             options = [{
-                label: 'Custom Font',
+                label: __('Custom Font', '--gctd--'),
                 value: 'Custom Font',
                 type: 'custom_font_pro',
                 pro: true,

@@ -146,13 +146,13 @@ export const panelList = () => {
             tabRole: TabStyle
         },
         {
-            title: __('Border', 'gutenverse'),
+            title: __('Border', '--gctd--'),
             initialOpen: false,
             panelArray: borderPanel,
             tabRole: TabStyle
         },
         {
-            title: __('Masking', 'gutenverse'),
+            title: __('Masking', '--gctd--'),
             initialOpen: false,
             panelArray: maskPanel,
             tabRole: TabStyle

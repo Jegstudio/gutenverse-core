@@ -33,7 +33,7 @@ const SelectSearchControl = (props) => {
                     {title}
                     <AsyncSelect
                         id={id}
-                        placeholder={__('Search...', 'gutenverse')}
+                        placeholder={__('Search...', '--gctd--')}
                         noOptionsMessage={noOptionsMessage}
                         className={className}
                         classNamePrefix={classNamePrefix}

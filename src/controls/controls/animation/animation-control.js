@@ -13,177 +13,177 @@ const animationOption = ({ id, value, onValueChange }) => {
             onValueChange={type => onValueChange({ ...value, type })}
             options={[
                 {
-                    label: 'None',
+                    label: __('None', '--gctd--'),
                     value: 'none'
                 },
                 {
-                    label: 'Fade In',
+                    label: __('Fade In', '--gctd--'),
                     value: 'fadeIn'
                 },
                 {
-                    label: 'Fade In Left',
+                    label: __('Fade In Left', '--gctd--'),
                     value: 'fadeInLeft'
                 },
                 {
-                    label: 'Fade In Down',
+                    label: __('Fade In Down', '--gctd--'),
                     value: 'fadeInDown'
                 },
                 {
-                    label: 'Fade In Right',
+                    label: __('Fade In Right', '--gctd--'),
                     value: 'fadeInRight'
                 },
                 {
-                    label: 'Fade In Up',
+                    label: __('Fade In Up', '--gctd--'),
                     value: 'fadeInUp'
                 },
                 {
-                    label: 'Slide in Left',
+                    label: __('Slide in Left', '--gctd--'),
                     value: 'slideInLeft'
                 },
                 {
-                    label: 'Slide in Down',
+                    label: __('Slide in Down', '--gctd--'),
                     value: 'slideInDown'
                 },
                 {
-                    label: 'Slide in Right',
+                    label: __('Slide in Right', '--gctd--'),
                     value: 'slideInRight'
                 },
                 {
-                    label: 'Slide in Up',
+                    label: __('Slide in Up', '--gctd--'),
                     value: 'slideInUp'
                 },
                 {
-                    label: 'Zoom In',
+                    label: __('Zoom In', '--gctd--'),
                     value: '-',
                     pro: true
                 },
                 {
-                    label: 'zoomInLeft',
+                    label: __('zoomInLeft', '--gctd--'),
                     value: '-',
                     pro: true
                 },
                 {
-                    label: 'Zoom In Down',
+                    label: __('Zoom In Down', '--gctd--'),
                     value: '-',
                     pro: true
                 },
                 {
-                    label: 'Zoom In Right',
+                    label: __('Zoom In Right', '--gctd--'),
                     value: '-',
                     pro: true
                 },
                 {
-                    label: 'Zoom In Up',
+                    label: __('Zoom In Up', '--gctd--'),
                     value: '-',
                     pro: true
                 },
                 {
-                    label: 'Bounce In ',
+                    label: __('Bounce In ', '--gctd--'),
                     value: '-',
                     pro: true
                 },
                 {
-                    label: 'Bounce In Left',
+                    label: __('Bounce In Left', '--gctd--'),
                     value: '-',
                     pro: true
                 },
                 {
-                    label: 'Bounce In Down',
+                    label: __('Bounce In Down', '--gctd--'),
                     value: '-',
                     pro: true
                 },
                 {
-                    label: 'Bounce In Right',
+                    label: __('Bounce In Right', '--gctd--'),
                     value: '-',
                     pro: true
                 },
                 {
-                    label: 'Bounce In Up',
+                    label: __('Bounce In Up', '--gctd--'),
                     value: '-',
                     pro: true
                 },
                 {
-                    label: 'Rotate In ',
+                    label: __('Rotate In ', '--gctd--'),
                     value: '-',
                     pro: true
                 },
                 {
-                    label: 'Rotate In Down Left',
+                    label: __('Rotate In Down Left', '--gctd--'),
                     value: '-',
                     pro: true
                 },
                 {
-                    label: 'Rotate In Down Right',
+                    label: __('Rotate In Down Right', '--gctd--'),
                     value: '-',
                     pro: true
                 },
                 {
-                    label: 'Rotate In Up Left',
+                    label: __('Rotate In Up Left', '--gctd--'),
                     value: '-',
                     pro: true
                 },
                 {
-                    label: 'Rotate In Up Right',
+                    label: __('Rotate In Up Right', '--gctd--'),
                     value: '-',
                     pro: true
                 },
                 {
-                    label: 'Bounce',
+                    label: __('Bounce', '--gctd--'),
                     value: '-',
                     pro: true
                 },
                 {
-                    label: 'Flash',
+                    label: __('Flash', '--gctd--'),
                     value: '-',
                     pro: true
                 },
                 {
-                    label: 'Pulse',
+                    label: __('Pulse', '--gctd--'),
                     value: '-',
                     pro: true
                 },
                 {
-                    label: 'Rubber Band',
+                    label: __('Rubber Band', '--gctd--'),
                     value: '-',
                     pro: true
                 },
                 {
-                    label: 'Shake',
+                    label: __('Shake', '--gctd--'),
                     value: '-',
                     pro: true
                 },
                 {
-                    label: 'Head Shake',
+                    label: __('Head Shake', '--gctd--'),
                     value: '-',
                     pro: true
                 },
                 {
-                    label: 'Swing',
+                    label: __('Swing', '--gctd--'),
                     value: '-',
                     pro: true
                 },
                 {
-                    label: 'Tada',
+                    label: __('Tada', '--gctd--'),
                     value: '-',
                     pro: true
                 },
                 {
-                    label: 'Wobble',
+                    label: __('Wobble', '--gctd--'),
                     value: '-',
                     pro: true
                 },
                 {
-                    label: 'Jello',
+                    label: __('Jello', '--gctd--'),
                     value: '-',
                     pro: true
                 },
                 {
-                    label: 'Light Speed In',
+                    label: __('Light Speed In', '--gctd--'),
                     value: '-',
                     pro: true
                 },
                 {
-                    label: 'Roll In',
+                    label: __('Roll In', '--gctd--'),
                     value: '-',
                     pro: true
                 },

@@ -135,7 +135,7 @@ const GradientControl = (props) => {
                 {controlOpen && <ColorPicker />}
             </GradientPicker>
             {controlOpen && useLocation && <RangeControl
-                label="Location"
+                label={__("Location", '--gctd--')}
                 min={0}
                 max={100}
                 step={1}

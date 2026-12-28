@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import { registerFormatType, toggleFormat} from '@wordpress/rich-text';
 import { BlockControls } from '@wordpress/block-editor';
 import { ToolbarGroup, ToolbarButton } from '@wordpress/components';
@@ -11,7 +12,7 @@ export const FilterDynamic = (props) => {
     const hasDynamicData = formatTypes.some(object => object.name === 'dynamic-format/dynamic-data');
     if(!hasDynamicData){
         registerFormatType('dynamic-format/dynamic-data', {
-            title: 'Dynamic Data',
+            title: __('Dynamic Data', '--gctd--'),
             tagName: 'span',
             className: 'guten-dynamic-data',
             edit: DynamicDataButton,
@@ -84,7 +85,7 @@ const DynamicDataButton = (props) => {
             <ToolbarGroup>
                 <ToolbarButton
                     icon={<IconDinamicSVG/>}
-                    title="Dynamic Data"
+                    title={__("Dynamic Data", '--gctd--')}
                     onClick={() => {
                         setUniqueId( 'guten-' + cryptoRandomString({ length: 6, type: 'alphanumeric' }) );
                         onChange(

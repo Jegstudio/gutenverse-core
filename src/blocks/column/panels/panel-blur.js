@@ -13,7 +13,7 @@ export const blurPanel = (props) => {
             id: 'blur-notice',
             component: AlertControl,
             children: <>
-                <span>{__('This option will blur background and anything behind this element')}</span>
+                <span>{__('This option will blur background and anything behind this element', '--gctd--')}</span>
             </>
         },
         {
@@ -22,11 +22,11 @@ export const blurPanel = (props) => {
             options: [
                 {
                     value: 'normal',
-                    label: 'Normal'
+                    label: __('Normal', '--gctd--')
                 },
                 {
                     value: 'hover',
-                    label: 'Hover'
+                    label: __('Hover', '--gctd--')
                 }
             ],
             onChange: ({ __blurHover }) => setSwitcher({ ...switcher, state: __blurHover })

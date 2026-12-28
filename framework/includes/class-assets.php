@@ -216,6 +216,11 @@ class Assets {
 			)
 		);
 
+		// Register translations for the shared bundles before any admin entry point enqueues them.
+		foreach ( array( 'gutenverse-core-event', 'gutenverse-components-event', 'gutenverse-blocks-event' ) as $handle ) {
+			wp_set_script_translations( $handle, GUTENVERSE_FRAMEWORK_TEXT_DOMAIN, GUTENVERSE_FRAMEWORK_LANG_DIR );
+		}
+
 		// register external dependencies.
 		$deps = array(
 			'animejs',

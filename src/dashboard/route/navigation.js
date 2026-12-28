@@ -529,7 +529,7 @@ const Navigation = ({ location }) => {
     };
 
     const navigationButton = <>
-        <li className="wp-submenu-head" aria-hidden="true" data-gutenverse-nav="true">Gutenverse</li>
+        <li className="wp-submenu-head" aria-hidden="true" data-gutenverse-nav="true">{__("Gutenverse", '--gctd--')}</li>
         {menus.map((menu) => {
             const { submenu = false, childs = [] } = menu;
             if (submenu) {

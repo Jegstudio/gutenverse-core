@@ -42,36 +42,36 @@ const InstallationPopup = ({ onClose, onConfirm, title, isInstalling }) => {
                 <div className="popup-body">
                     <div className="warning-box">
                         <div className="icon"><InfoIcon /></div>
-                        <p>{__('This action will replace your active theme. Please read the information below and strongly recommended back up your site first.', '--gtb-theme-namespace--')}</p>
+                        <p>{__('This action will replace your active theme. Please read the information below and strongly recommended back up your site first.', '--gctd--')}</p>
                     </div>
-                    <p className="list-intro">{__('Here\'s what happens when you activate the theme:', '--gtb-theme-namespace--')}</p>
+                    <p className="list-intro">{__('Here\'s what happens when you activate the theme:', '--gctd--')}</p>
                     <ul className="info-list">
                         <li>
                             <div className="icon"><InfoIcon /></div>
                             <div className="text">
-                                <h4>{__('All Pages & Contents will be replaced', '--gtb-theme-namespace--')}</h4>
-                                <p>{__('All demo pages with the same slug, patterns and other content, will be replaced on your site.', '--gtb-theme-namespace--')}</p>
+                                <h4>{__('All Pages & Contents will be replaced', '--gctd--')}</h4>
+                                <p>{__('All demo pages with the same slug, patterns and other content, will be replaced on your site.', '--gctd--')}</p>
                             </div>
                         </li>
                         <li>
                             <div className="icon"><InfoIcon /></div>
                             <div className="text">
-                                <h4>{__('Templates or Template Part will be replaced', '--gtb-theme-namespace--')}</h4>
-                                <p>{__('All templates or template parts will be replaced during theme activation.', '--gtb-theme-namespace--')}</p>
+                                <h4>{__('Templates or Template Part will be replaced', '--gctd--')}</h4>
+                                <p>{__('All templates or template parts will be replaced during theme activation.', '--gctd--')}</p>
                             </div>
                         </li>
                         <li>
                             <div className="icon"><InfoIcon /></div>
                             <div className="text">
-                                <h4>{__('Global Styles will be replaced', '--gtb-theme-namespace--')}</h4>
-                                <p>{__('Global style settings from the previous themes will be replaced.', '--gtb-theme-namespace--')}</p>
+                                <h4>{__('Global Styles will be replaced', '--gctd--')}</h4>
+                                <p>{__('Global style settings from the previous themes will be replaced.', '--gctd--')}</p>
                             </div>
                         </li>
                     </ul>
                     <div className="confirmation-section">
                         <label className="checkbox-label" onClick={() => setIsChecked(!isChecked)}>
                             {isChecked ? <CheckedIcon /> : <UncheckedIcon />}
-                            {__('I understand that my current theme and some content will be replaced.', '--gtb-theme-namespace--')}
+                            {__('I understand that my current theme and some content will be replaced.', '--gctd--')}
                         </label>
                     </div>
                 </div>
@@ -81,7 +81,7 @@ const InstallationPopup = ({ onClose, onConfirm, title, isInstalling }) => {
                         onClick={onConfirm}
                         disabled={!isChecked || isInstalling}
                     >
-                        {isInstalling ? __('Activating...', '--gtb-theme-namespace--') : __('Activate Theme', '--gtb-theme-namespace--')}
+                        {isInstalling ? __('Activating...', '--gctd--') : __('Activate Theme', '--gctd--')}
                     </button>
                 </div>
             </div>
@@ -290,7 +290,7 @@ const ThemeItem = (props) => {
                     licenseType.length > 0 && pro === '1' && !active ? applyFilters('gutenverse-companion.demo-overlay', () => {
                         return <><div className="thumbnail-overlay"></div>
                             <div className="required-wrapper">
-                                <p className="required-title">Required License</p>
+                                <p className="required-title">{__("Required License", '--gctd--')}</p>
                                 <p className="required-tier">{formatArray(licenseType)}</p>
                             </div>
                         </>;
@@ -490,23 +490,23 @@ const ThemeListPage = (props) => {
     const plans = [
         {
             value: '',
-            label: 'All Plans'
+            label: __('All Plans', '--gctd--')
         },
         {
             value: 'basic',
-            label: 'Basic'
+            label: __('Basic', '--gctd--')
         },
         {
             value: 'professional',
-            label: 'Professional'
+            label: __('Professional', '--gctd--')
         },
         {
             value: 'agency',
-            label: 'Agency'
+            label: __('Agency', '--gctd--')
         },
         {
             value: 'enterprise',
-            label: 'Enterprise'
+            label: __('Enterprise', '--gctd--')
         },
     ];
     const [categories, setCategories] = useState([

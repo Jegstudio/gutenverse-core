@@ -21,11 +21,11 @@ export const panelLink = () => {
             component: SelectControl,
             options: [
                 {
-                    label: 'Open in new tab',
+                    label: __('Open in new tab', '--gctd--'),
                     value: '_blank'
                 },
                 {
-                    label: 'Open in this tab',
+                    label: __('Open in this tab', '--gctd--'),
                     value: '_self'
                 },
             ]

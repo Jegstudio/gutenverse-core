@@ -10,7 +10,7 @@ const {
 export const getPluginTabs = (settingValues) => {
     const pluginTabs = applyFilters('gutenverse.settings.menu.plugin', {
         'form': {
-            title: __('Form', 'gutenverse'),
+            title: __('Form', '--gctd--'),
             pro: false,
         },
     }, settingValues);

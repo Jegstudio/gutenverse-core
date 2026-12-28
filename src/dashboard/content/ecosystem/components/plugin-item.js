@@ -182,9 +182,9 @@ const PluginItem = ({ plugin, plugins, ...props }) => {
 
     return (
         <div key={slug} className={`plugin-item${host === 'server-pro' ? ' pro' : ''}`}>
-            {(host === 'server-pro' && incoming !== '1') && <span className="pro-label">PRO</span>}
+            {(host === 'server-pro' && incoming !== '1') && <span className="pro-label">{__("PRO", '--gctd--')}</span>}
             <div className="plugin-container">
-                {incoming === '1' && <div className="ribbon">SOON</div>}
+                {incoming === '1' && <div className="ribbon">{__("SOON", '--gctd--')}</div>}
                 {pluginIcon}
                 <div className="details">
                     <h2 className="plugin-title">{pluginTitle}</h2>

@@ -16,17 +16,17 @@ const LockedProPanel = () => {
     const ButtonPro = applyFilters(
         'gutenverse.pro-panel-button', 
         () => isEmpty(window?.gprodata) &&
-        <a {...getUpgradeProps(upgradeProUrl, { medium: 'blockeditor' })} className="guten-card-pro-button"><span>{__('Upgrade To PRO', 'gutenverse-pro')} <IconCrownSVG transform="translate(0,3)" /> </span></a>);
+        <a {...getUpgradeProps(upgradeProUrl, { medium: 'blockeditor' })} className="guten-card-pro-button"><span>{__('Upgrade To PRO', '--gctd--')} <IconCrownSVG transform="translate(0,3)" /> </span></a>);
     return <div id={id} className={'gutenverse-control-wrapper gutenverse-control-locked gutenverse-control-locked-layout'}>
         <h2 className="title" style={{ fontSize: '15px' }}>
-            {__('Pro License not yet active', 'gutenverse-pro')}
+            {__('Pro License not yet active', '--gctd--')}
         </h2>
         <div>
             <ButtonPro/>
         </div>
         <div>
             <span className="description" style={{ marginBottom: 0 }}>
-                {__('Activate your license now to unlock advanced features, receive regular updates, and access premium resources.', 'gutenverse-pro')}
+                {__('Activate your license now to unlock advanced features, receive regular updates, and access premium resources.', '--gctd--')}
             </span>
         </div>
         <div className="more-details">

@@ -1,6 +1,7 @@
 {
 	"apiVersion": 3,
 	"name": "gutenverse/column",
+	"textdomain": "--gctd--",
 	"class_callback": "\\Gutenverse\\Framework\\Block\\Column",
 	"title": "Column",
 	"parent": ["gutenverse/section"],

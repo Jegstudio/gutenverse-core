@@ -82,7 +82,7 @@ const ServerSecretControl = ({
 
     const saveSecret = (nextValue = draftValue) => {
         if (!formId || !item?._key) {
-            setError(__('This credential needs a saved form action before it can be stored securely.', 'gutenverse-form'));
+            setError(__('This credential needs a saved form action before it can be stored securely.', '--gctd--'));
             return;
         }
 
@@ -106,16 +106,16 @@ const ServerSecretControl = ({
             if (response?.hasSavedValue) {
                 updateItem(response.marker || SECRET_MARKER);
                 setIsEditing(false);
-                setMessage(__('Credentials saved on the server.', 'gutenverse-form'));
+                setMessage(__('Credentials saved on the server.', '--gctd--'));
             } else {
                 updateItem('');
                 setDraftValue('');
                 setIsEditing(true);
-                setMessage(__('Credentials cleared.', 'gutenverse-form'));
+                setMessage(__('Credentials cleared.', '--gctd--'));
             }
         }).catch((err) => {
             setIsSaving(false);
-            setError(err?.message || __('Could not store this credential securely.', 'gutenverse-form'));
+            setError(err?.message || __('Could not store this credential securely.', '--gctd--'));
         });
     };
 
@@ -143,7 +143,7 @@ const ServerSecretControl = ({
                                 setError('');
                             }}
                         >
-                            {__('Change Credentials', 'gutenverse-form')}
+                            {__('Change Credentials', '--gctd--')}
                         </Button>
                         <Button
                             variant="tertiary"
@@ -154,7 +154,7 @@ const ServerSecretControl = ({
                             }}
                             disabled={isSaving}
                         >
-                            {isSaving ? __('Removing...', 'gutenverse-form') : __('Remove', 'gutenverse-form')}
+                            {isSaving ? __('Removing...', '--gctd--') : __('Remove', '--gctd--')}
                         </Button>
                     </div>
                 </>
@@ -165,7 +165,7 @@ const ServerSecretControl = ({
                         value={draftValue}
                         onChange={setDraftValue}
                         placeholder={placeholder}
-                        help={description || __('This value will be stored on the server instead of in block content.', 'gutenverse-form')}
+                        help={description || __('This value will be stored on the server instead of in block content.', '--gctd--')}
                         rows={textArea ? 8 : undefined}
                         type={textArea ? undefined : 'password'}
                     />
@@ -175,7 +175,7 @@ const ServerSecretControl = ({
                             onClick={() => saveSecret()}
                             disabled={isSaving || !draftValue.trim()}
                         >
-                            {isSaving ? __('Saving...', 'gutenverse-form') : __('Save Securely', 'gutenverse-form')}
+                            {isSaving ? __('Saving...', '--gctd--') : __('Save Securely', '--gctd--')}
                         </Button>
                         {hasSavedSecret && (
                             <Button
@@ -187,7 +187,7 @@ const ServerSecretControl = ({
                                 }}
                                 disabled={isSaving}
                             >
-                                {__('Cancel', 'gutenverse-form')}
+                                {__('Cancel', '--gctd--')}
                             </Button>
                         )}
                     </div>

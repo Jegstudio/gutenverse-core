@@ -110,13 +110,13 @@ export const recoverBlock = ({ name, attributes, innerBlocks }) => {
 const consoleMessage = (block) => {
     const message =
         '%c' +
-        __('Notice: ', 'auto-block-recovery') +
+        __('Notice: ', '--gctd--') +
         block.name +
-        __(' was auto recovery.', 'auto-block-recovery') +
+        __(' was auto recovery.', '--gctd--') +
         '\n' +
         __(
             'Please check this page in preview and update this page.',
-            'auto-block-recovery'
+            '--gctd--'
         );
 
     //eslint-disable-next-line no-console

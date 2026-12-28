@@ -23,7 +23,7 @@ const VariableFontItem = (props) => {
         active: active
     })} onClick={() => setActive()}>
         <div className={'variable-font-item-wrapper'}>
-            <div style={{ fontFamily: !isEmpty(font) && font.value, marginRight: '10px', fontWeight: '400' }}>Tt</div>
+            <div style={{ fontFamily: !isEmpty(font) && font.value, marginRight: '10px', fontWeight: '400' }}>{__("Tt", '--gctd--')}</div>
             <h3>{name}</h3>
             <span>{` • ${font ? font.value : ''}/${weight}`}</span>
         </div>

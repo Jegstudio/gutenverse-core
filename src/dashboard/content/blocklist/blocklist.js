@@ -206,7 +206,7 @@ const BlockList = ({ saving, saveData, settingValues, updateValues, updateSettin
                                             if (block?.pro) {
                                                 const BlockPro = applyFilters('gutenverse.block-list-pro', () =>
                                                     <div key={block.name} className="block-item locked" onClick={() => setPopupActive(true)}>
-                                                        <p className="pro-label">PRO</p>
+                                                        <p className="pro-label">{__("PRO", '--gctd--')}</p>
                                                         <div className="block-info">
                                                             <span className="block-icon">
                                                                 {block?.icon}

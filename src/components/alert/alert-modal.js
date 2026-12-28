@@ -12,7 +12,7 @@ const AlertModal = ({ title = '', detail = '', actionText = 'Delete', onProceed,
                 <div className="popup-header">
                     <div className="title">
                         <IconWarningSVG />
-                        <span>{__('Warning', 'gutenverse-pro')}</span>
+                        <span>{__('Warning', '--gctd--')}</span>
                     </div>
                     <div className="close-button" onClick={onClose}>
                         <IconCloseSVG />
@@ -25,7 +25,7 @@ const AlertModal = ({ title = '', detail = '', actionText = 'Delete', onProceed,
                 <div className="popup-footer">
                     <div className="buttons end">
                         <div className="button proceed" onClick={proceedAction}>{actionText}</div>
-                        <div className="button cancel" onClick={onClose}>{__('Cancel', 'gutenverse-pro')}</div>
+                        <div className="button cancel" onClick={onClose}>{__('Cancel', '--gctd--')}</div>
                     </div>
                 </div>
             </div>

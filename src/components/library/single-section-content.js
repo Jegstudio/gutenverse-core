@@ -132,9 +132,7 @@ const SingleSectionContent = (props) => {
                                         value="default"
                                         checked={selectedOption === 'default'}
                                         onChange={handleChange}
-                                    />
-                                    Use Default Style
-                                </label>
+                                    />{__("Use Default Style", '--gctd--')}</label>
 
                                 <label className={selectedOption === 'global' ? 'selected' : ''}>
                                     <input
@@ -143,9 +141,7 @@ const SingleSectionContent = (props) => {
                                         value="global"
                                         checked={selectedOption === 'global'}
                                         onChange={handleChange}
-                                    />
-                                    Use Current Global Style
-                                </label>
+                                    />{__("Use Current Global Style", '--gctd--')}</label>
                             </div>}
                             <ImportSectionButton
                                 data={singleData}

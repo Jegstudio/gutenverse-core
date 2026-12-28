@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import { DividerControl, SwitchControl } from 'gutenverse-core/controls';
 
 export const dividerPanel = (props) => {
@@ -14,11 +15,11 @@ export const dividerPanel = (props) => {
             options: [
                 {
                     value: 'top',
-                    label: 'Top'
+                    label: __('Top', '--gctd--')
                 },
                 {
                     value: 'bottom',
-                    label: 'Bottom'
+                    label: __('Bottom', '--gctd--')
                 }
             ],
             onChange: ({ __shapeLocation }) => setSwitcher({ ...switcher, location: __shapeLocation })

@@ -19,11 +19,11 @@ export const backgroundOverlayPanel = (props) => {
             options: [
                 {
                     value: 'normal',
-                    label: 'Normal'
+                    label: __('Normal', '--gctd--')
                 },
                 {
                     value: 'hover',
-                    label: 'Hover'
+                    label: __('Hover', '--gctd--')
                 }
             ],
             onChange: ({ __bgOverlayHover }) => setSwitcher({ ...switcher, bgOverlay: __bgOverlayHover })

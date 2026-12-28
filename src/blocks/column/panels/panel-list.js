@@ -41,7 +41,7 @@ export const panelList = () => {
             tabRole: TabStyle
         },
         {
-            title: __('Border', '-gctd-'),
+            title: __('Border', '--gctd--'),
             initialOpen: false,
             panelArray: (props) => borderPanel({
                 ...props,
@@ -50,7 +50,7 @@ export const panelList = () => {
             tabRole: TabStyle
         },
         {
-            title: __('Masking', 'gutenverse'),
+            title: __('Masking', '--gctd--'),
             initialOpen: false,
             panelArray: maskPanel,
             tabRole: TabStyle
@@ -101,20 +101,20 @@ export const panelList = () => {
             pro: true,
         },
         {
-            title: __('Mouse Move Effect', 'gutenverse'),
+            title: __('Mouse Move Effect', '--gctd--'),
             initialOpen: false,
             panelArray: mouseMoveEffectPanel,
             tabRole: TabSetting,
             pro: true,
         },
         {
-            title: __('Display', 'gutenverse'),
+            title: __('Display', '--gctd--'),
             initialOpen: false,
             panelArray: responsivePanel,
             tabRole: TabSetting
         },
         {
-            title: __('Animation Effects', 'gutenverse'),
+            title: __('Animation Effects', '--gctd--'),
             initialOpen: false,
             panelArray: (props) => animationPanel({
                 ...props,
@@ -139,7 +139,7 @@ export const panelList = () => {
             pro: true,
         },
         {
-            title: __('Spacing', 'gutenverse'),
+            title: __('Spacing', '--gctd--'),
             initialOpen: false,
             panelArray: (props) => advancePanel({
                 ...props,
@@ -148,7 +148,7 @@ export const panelList = () => {
             tabRole: TabSetting
         },
         {
-            title: __('Condition', 'gutenverse'),
+            title: __('Condition', '--gctd--'),
             panelArray: conditionPanel,
             initialOpen: false,
             pro: true

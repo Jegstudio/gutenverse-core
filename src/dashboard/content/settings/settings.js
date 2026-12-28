@@ -128,7 +128,7 @@ const Settings = (props) => {
             <div className="setting-tabs">
                 <div className="settings-tab-header">
                     <SettingLists
-                        label={__('General Settings', '--gcdt--')}
+                        label={__('General Settings', '--gctd--')}
                         path={path}
                         page={page}
                         pathname={pathname}
@@ -140,7 +140,7 @@ const Settings = (props) => {
                     />
 
                     <SettingLists
-                        label={__('Plugins Settings', '--gcdt--')}
+                        label={__('Plugins Settings', '--gctd--')}
                         path={path}
                         page={page}
                         pathname={pathname}

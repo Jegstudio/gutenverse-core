@@ -12,7 +12,7 @@ const LockedTooltipControl = ({isOpen}) => {
             description={__( 'Enhance your elements with Tooltip: deliver clear, contextual guidance that appears effortlessly on hover or focus, creating a smoother and more intuitive user experience.', '--gctd--' )}
             img={'/transform.mp4'}
             isOpen={isOpen}
-            permaLink={__('tooltip/')}
+            permaLink={__('tooltip/', '--gctd--')}
         />
     </div>;
 };

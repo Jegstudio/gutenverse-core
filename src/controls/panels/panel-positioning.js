@@ -26,19 +26,19 @@ export const positioningPanel = (props, isBlockContainer = false) => {
         options = [
             {
                 value: 'default',
-                label: 'Default'
+                label: __('Default', '--gctd--')
             },
             {
                 value: 'full',
-                label: 'Full Width (100%)'
+                label: __('Full Width (100%)', '--gctd--')
             },
             {
                 value: 'inline',
-                label: 'Inline (auto)'
+                label: __('Inline (auto)', '--gctd--')
             },
             {
                 value: 'custom',
-                label: 'Custom'
+                label: __('Custom', '--gctd--')
             }
         ],
         inBlock = true,
@@ -153,15 +153,15 @@ export const positioningPanel = (props, isBlockContainer = false) => {
             options: [
                 {
                     value: 'flex-start',
-                    label: 'Top'
+                    label: __('Top', '--gctd--')
                 },
                 {
                     value: 'center',
-                    label: 'Center'
+                    label: __('Center', '--gctd--')
                 },
                 {
                     value: 'flex-end',
-                    label: 'Bottom'
+                    label: __('Bottom', '--gctd--')
                 },
             ],
             style: [
@@ -182,15 +182,15 @@ export const positioningPanel = (props, isBlockContainer = false) => {
             options: [
                 {
                     value: 'default',
-                    label: 'Default'
+                    label: __('Default', '--gctd--')
                 },
                 {
                     value: 'fixed',
-                    label: 'Fixed'
+                    label: __('Fixed', '--gctd--')
                 },
                 {
                     value: 'absolute',
-                    label: 'Absolute'
+                    label: __('Absolute', '--gctd--')
                 },
             ],
             style: [
@@ -440,7 +440,7 @@ export const positioningPanel = (props, isBlockContainer = false) => {
         {
             id: 'itemsHeading',
             component: HeadingControl,
-            label: __('Flex Item', 'gutenverse'),
+            label: __('Flex Item', '--gctd--'),
             show: isParentContainer || isBlockContainer,
         },
         {

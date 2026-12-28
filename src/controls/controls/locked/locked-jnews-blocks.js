@@ -75,7 +75,7 @@ const UpgradeNotice = () => {
         <svg xmlns="http://www.w3.org/2000/svg" width="10" height="12" viewBox="0 0 10 12" fill="none">
             <path d="M5 2C2.23877 2 0 4.23958 0 7C0 9.76204 2.23877 12 5 12C7.76123 12 10 9.76204 10 7C10 4.23958 7.76123 2 5 2ZM5 4.21774C5.46766 4.21774 5.84677 4.59685 5.84677 5.06452C5.84677 5.53218 5.46766 5.91129 5 5.91129C4.53234 5.91129 4.15323 5.53218 4.15323 5.06452C4.15323 4.59685 4.53234 4.21774 5 4.21774ZM6.12903 9.33871C6.12903 9.47232 6.02071 9.58065 5.8871 9.58065H4.1129C3.97929 9.58065 3.87097 9.47232 3.87097 9.33871V8.85484C3.87097 8.72123 3.97929 8.6129 4.1129 8.6129H4.35484V7.32258H4.1129C3.97929 7.32258 3.87097 7.21425 3.87097 7.08065V6.59677C3.87097 6.46317 3.97929 6.35484 4.1129 6.35484H5.40323C5.53683 6.35484 5.64516 6.46317 5.64516 6.59677V8.6129H5.8871C6.02071 8.6129 6.12903 8.72123 6.12903 8.85484V9.33871Z" fill="#5E23FF" />
         </svg>
-        <span>This option requires the  <a href={upgradeProUrl} target="_blank" rel="noopener noreferrer">JNews Blocks PRO</a> plugin. Upgrade now to use this option.</span>
+        <span>{__("This option requires the  ", '--gctd--')}<a href={upgradeProUrl} target="_blank" rel="noopener noreferrer">{__("JNews Blocks PRO", '--gctd--')}</a>{__(" plugin. Upgrade now to use this option.", '--gctd--')}</span>
     </div>;
 }
 

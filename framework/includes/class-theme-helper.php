@@ -264,7 +264,7 @@ class Theme_Helper {
 			}
 			return sprintf(
 			/* translators: %s: Template part slug. */
-				__( 'Template part has been deleted or is unavailable: %s' ),
+				__( 'Template part has been deleted or is unavailable: %s', '--gctd--' ),
 				$attributes['slug']
 			);
 		}
@@ -272,7 +272,7 @@ class Theme_Helper {
 		if ( isset( $seen_ids[ $template_part_id ] ) ) {
 			return $is_debug ?
 			// translators: Visible only in the front end, this warning takes the place of a faulty block.
-			__( '[block rendering halted]' ) :
+			__( '[block rendering halted]', '--gctd--' ) :
 			'';
 		}
 

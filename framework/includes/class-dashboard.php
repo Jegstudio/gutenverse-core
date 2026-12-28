@@ -144,8 +144,6 @@ class Dashboard {
 
 		wp_localize_script( 'gutenverse-core-event', 'GutenversePluginVersionList', $plugin_version_list_config );
 
-		wp_set_script_translations( 'gutenverse-core-event', 'gutenverse', GUTENVERSE_FRAMEWORK_LANG_DIR );
-
 		if ( 'toplevel_page_gutenverse' === $hook ) {
 			$include   = ( include GUTENVERSE_FRAMEWORK_DIR . '/lib/dependencies/dashboard.asset.php' )['dependencies'];
 			$include[] = 'gutenverse-frontend-event';
@@ -157,6 +155,7 @@ class Dashboard {
 				GUTENVERSE_FRAMEWORK_VERSION,
 				true
 			);
+			wp_set_script_translations( 'gutenverse-core-dashboard-event', GUTENVERSE_FRAMEWORK_TEXT_DOMAIN, GUTENVERSE_FRAMEWORK_LANG_DIR );
 			wp_enqueue_media();
 			wp_enqueue_script( 'gutenverse-blocks-event' );
 
@@ -196,6 +195,8 @@ class Dashboard {
 			GUTENVERSE_FRAMEWORK_VERSION,
 			true
 		);
+
+		wp_set_script_translations( 'gutenverse-core-notifications', GUTENVERSE_FRAMEWORK_TEXT_DOMAIN, GUTENVERSE_FRAMEWORK_LANG_DIR );
 
 		do_action( 'gutenverse_include_dashboard' );
 	}
@@ -270,6 +271,8 @@ class Dashboard {
 			$config['companionActive'] = 'false';
 		}
 		$config['is_wporg_theme'] = gutenverse_is_wporg_theme();
+
+		$config['serverBlockMetadata'] = Blocks::get_server_block_metadata();
 
 		return apply_filters( 'gutenverse_dashboard_config', $config );
 	}

@@ -46,10 +46,8 @@ export const UpgradeTier = ({ setInactive, popupRef }) => {
             <img className="image popup-image-element3" src={`${imgDir}/pop-up-icon-element-3.png`} />
             <img className="image popup-image-arrow" src={`${imgDir}/banner-arrow-blue.png`} />
             <div className="content">
-                <h3 className="details">
-                    This Feature Available at Professional or Higher Plan!
-                </h3>
-                <a href="https://gutenverse.com/pricing" class="button-upgrade-plan left button-upgrade-plan-banner" target="_blank" rel="noreferrer">Upgrade Plan Now</a>
+                <h3 className="details">{__("This Feature Available at Professional or Higher Plan!", '--gctd--')}</h3>
+                <a href="https://gutenverse.com/pricing" class="button-upgrade-plan left button-upgrade-plan-banner" target="_blank" rel="noreferrer">{__("Upgrade Plan Now", '--gctd--')}</a>
             </div>
         </div>
     </div>;

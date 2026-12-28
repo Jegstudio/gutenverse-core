@@ -142,7 +142,7 @@ const SingleLayoutContent = (props) => {
                             </div>}
                         </div>
                         <div className="single-wrapper">
-                            <h2>{singleData.title} {singleData.isPro && <div className="single-pro">PRO</div>}</h2>
+                            <h2>{singleData.title} {singleData.isPro && <div className="single-pro">{__("PRO", '--gctd--')}</div>}</h2>
                             <div className="single-layout-meta">
                                 {singleData.author && <span className="single-layout-author">
                                     {__('by ', '--gctd--')}
