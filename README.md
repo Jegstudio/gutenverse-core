@@ -425,3 +425,9 @@ import * from 'gutenverse-core/util';
 ```
 package inside window object :
 `gutenverseCore.util`
+
+---
+
+## Other Docs
+
+- [String Translation Mechanism](docs/string-translation/README.md)
